@@ -558,6 +558,3 @@ a.news-item:hover .news-body strong{color:var(--blue)}
 .related h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#6a7390;margin-bottom:12px}
 .related a{display:block;padding:9px 0;font-weight:600;color:#2430a0;border-bottom:1px solid #eef1f8;transition:color .15s}
 .related a:hover{color:var(--blue)}
-
-.dash-block{margin-top:56px}
-.dash-img{display:block;width:100%;max-width:1100px;margin:24px auto 0;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,20,60,.12)}
