@@ -163,6 +163,37 @@ async function findPayment(owner) {
     return null;
 }
 
+// ---- Attribution ------------------------------------------------------------
+// First external referrer wins: utm_source > saved value > known referrer hosts.
+// Stored once so it survives in-site navigation (blog article -> LP -> checkout).
+// The value rides into the Telegram bot as ?start=<src>_<digest> and ends up
+// in the buyer log, which is our only source of per-purchase attribution.
+const REF_SRC = {
+    't.co': 'x', 'x.com': 'x', 'twitter.com': 'x',
+    'dev.to': 'devto', 'hashnode.com': 'hashnode',
+    'forums.sui.io': 'forum', 'discord.com': 'discord',
+    'github.com': 'github', 'news.ycombinator.com': 'hn',
+};
+function captureSource() {
+    try {
+        const q = new URLSearchParams(location.search);
+        const utm = (q.get('utm_source') || '').toLowerCase()
+            .replace(/[^a-z0-9]/g, '').slice(0, 12);
+        if (utm) { localStorage.setItem('suikit-src', utm); return; }
+        if (localStorage.getItem('suikit-src')) return;
+        const host = document.referrer ? new URL(document.referrer).hostname : '';
+        if (host && !host.endsWith('suikit.dev') && REF_SRC[host]) {
+            localStorage.setItem('suikit-src', REF_SRC[host]);
+        }
+    } catch {}
+}
+captureSource();
+
+function trackedSource() {
+    try { return localStorage.getItem('suikit-src') || null; } catch { return null; }
+}
+// -----------------------------------------------------------------------------
+
 const $ = (id) => document.getElementById(id);
 const modal = $('pay-modal');
 const steps = {
@@ -183,7 +214,8 @@ function rememberPaid(addr, digest) {
 function showDone(digest) {
     $('pay-digest').textContent = digest;
     $('suiscan-link').href = `https://suiscan.xyz/mainnet/tx/${digest}`;
-    $('tg-final-link').href = `${TELEGRAM_URL}?start=${digest}`;
+    const src = trackedSource();
+    $('tg-final-link').href = `${TELEGRAM_URL}?start=${src ? src + '_' : ''}${digest}`;
     show('done');
 }
 
