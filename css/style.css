@@ -562,11 +562,11 @@ a.news-item:hover .news-body strong{color:var(--blue)}
 
 /* hero ops-sample cards — mirrors the real ops dashboard layout */
 .dash .cards{display:grid;grid-template-columns:1.9fr 1fr 1fr 1.1fr;gap:8px}
-.dash .card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:9px 11px;min-width:0}
-.dash .card .lbl{font-size:8px;letter-spacing:.14em;color:#5a648f;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dash .card .v2{font-size:14px;font-weight:700;color:#fff;display:block;margin-top:4px;letter-spacing:-.01em;white-space:nowrap}
-.dash .card .v2.hold{color:#ffd166}
-.dash .card .src{font-size:9px;color:#5a648f;display:block;margin-top:2px}
+.dash .dcard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:9px 11px;min-width:0}
+.dash .dcard .lbl{font-size:8px;letter-spacing:.14em;color:#5a648f;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash .dcard .v2{font-size:14px;font-weight:700;color:#fff;display:block;margin-top:4px;letter-spacing:-.01em;white-space:nowrap}
+.dash .dcard .v2.hold{color:#ffd166}
+.dash .dcard .src{font-size:9px;color:#5a648f;display:block;margin-top:2px}
 .dash .nav-card .val{font-size:23px;font-weight:700;color:#fff;display:block;margin-top:3px;letter-spacing:-.02em}
 .dash .chips{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap}
 .dash .chip{font-size:9px;padding:2px 7px;border-radius:10px}
