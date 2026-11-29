@@ -120,22 +120,6 @@
         },
         {
           "@type": "Question",
-          "name": "Do early buyers get anything extra?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Buyers who register their email address (optional — just include it with your digest + GitHub username) get priority invitations and early-access offers when extended editions of the kit are released. Registration is also how you'll hear about major updates pushed to the repo."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which pools does it trade?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The execution layer is pool-agnostic. The reference config concentrates on SUI/USDC for depth and treats satellite pools (DEEP, WAL, USDSUI, NS) as cleanup targets — a pattern you can extend."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "What is the refund policy?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -144,63 +128,24 @@
         },
         {
           "@type": "Question",
-          "name": "Can I redistribute or resell it?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. The license grants personal use only — use, read, and modify for yourself. Public redistribution and resale are prohibited. See the LICENSE file in the repo."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is it production-tested?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The codebase is a snapshot of a bot that has run live on Sui mainnet. That said, your environment differs — the README is explicit that live operation is your responsibility. Start small, watch the dashboard, and keep the kill-switch script handy."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which network and asset do you accept?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "USDC on Sui mainnet only. The checkout signs a single transaction that transfers exactly $100 USDC from your wallet to the seller's Sui address — no other chains or tokens are supported."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why a one-time payment, not a subscription?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Because we'd rather reach more builders at a lower price. A single $100 payment keeps the kit accessible to individuals, and it includes every future commit on main — no monthly drip, no tier gates."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is this an official Sui or DeepBook product?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. SuiKit is an independent project and is not affiliated with, endorsed, or sponsored by Mysten Labs, the Sui Foundation, or DeepBook. Sui and DeepBook are trademarks of their respective owners; references here are descriptive only."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "How can I ask a question before buying?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Message us on Telegram for the fastest reply — questions about what the kit covers, compatibility, or the purchase flow are all welcome. You can also email contact@suikit.dev. We answer technical questions, but not financial or investment advice."
+            "text": "Message us on Telegram for the fastest reply — questions about what the kit covers, compatibility, or the purchase flow are all welcome. You can also use the contact form at suikit.dev/contact.html. We answer technical questions, but not financial or investment advice."
           }
         }
       ]
     }
   ]
-}</script>
+}
+</script>
 <meta name="google-site-verification" content="1NvJtywhXcwcG0xbnTd3VVzF3WSsMH86I9o2vejpPd4" />
 </head>
 <body>
 
 <nav>
   <div class="container">
-    <div class="logo">Sui<span>Kit</span></div>
+    <a class="logo" href="/">Sui<span>Kit</span></a>
     <div class="nav-links">
       <a href="#what">The Kit</a>
       <a href="#inside">Inside</a>
@@ -231,13 +176,29 @@
     </div>
     <div class="dash-wrap" data-plx="-0.07">
     <div class="dash">
-      <div class="bar"><i></i><i></i><i></i><span class="title">sui-kit · dashboard</span><span class="live">LIVE</span></div>
+      <div class="bar"><i></i><i></i><i></i><span class="title">suibot · operations</span><span class="live">LIVE</span></div>
       <div class="body">
-        <div class="stats">
-          <span class="lbl">NET ASSET VALUE</span>
-          <span class="val">$42,318.60</span>
-          <span class="chg">+6.8% 7d</span>
-          <span class="mini">SUI/USDC<br><b>open orders 4</b></span>
+        <div class="cards">
+          <div class="card nav-card">
+            <span class="lbl">NET ASSET VALUE</span>
+            <span class="val">$987.96</span>
+            <div class="chips"><span class="chip up">+$4.94 today</span><span class="chip dn">−$39.85 vs start</span></div>
+          </div>
+          <div class="card">
+            <span class="lbl">SUI</span>
+            <span class="v2">$0.6713</span>
+            <span class="src">binance</span>
+          </div>
+          <div class="card">
+            <span class="lbl">USDC</span>
+            <span class="v2">35.4%</span>
+            <span class="src">idle alloc</span>
+          </div>
+          <div class="card">
+            <span class="lbl">VERDICT</span>
+            <span class="v2 hold">HOLD</span>
+            <span class="src">conf 72</span>
+          </div>
         </div>
         <div class="chart">
         <svg viewBox="0 0 400 110" preserveAspectRatio="none">
@@ -251,24 +212,23 @@
             <line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="45" x2="400" y2="45"/>
             <line x1="0" y1="70" x2="400" y2="70"/><line x1="0" y1="95" x2="400" y2="95"/>
           </g>
-          <path d="M0,78 L30,72 L60,80 L90,62 L120,68 L150,54 L180,60 L210,46 L240,52 L270,38 L300,44 L330,30 L360,36 L400,20 L400,110 L0,110 Z" fill="url(#navfill)"/>
-          <path d="M0,78 L30,72 L60,80 L90,62 L120,68 L150,54 L180,60 L210,46 L240,52 L270,38 L300,44 L330,30 L360,36 L400,20" fill="none" stroke="#7ee2a8" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="400" cy="20" r="3.5" fill="#7ee2a8"/>
-          <circle cx="400" cy="20" r="8" fill="none" stroke="#7ee2a8" stroke-opacity=".4"/>
+          <path d="M0,82 L40,80 L80,84 L120,78 L160,81 L200,76 L240,79 L280,74 L320,77 L360,72 L400,70 L400,110 L0,110 Z" fill="url(#navfill)"/>
+          <path d="M0,82 L40,80 L80,84 L120,78 L160,81 L200,76 L240,79 L280,74 L320,77 L360,72 L400,70" fill="none" stroke="#7ee2a8" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="400" cy="70" r="3.5" fill="#7ee2a8"/>
+          <circle cx="400" cy="70" r="8" fill="none" stroke="#7ee2a8" stroke-opacity=".4"/>
         </svg>
         </div>
-        <div class="book">
-          <div class="bkhead"><span>side</span><span>depth</span><span style="text-align:right">price</span></div>
-          <div class="bkrow"><span class="side ask">SELL</span><div class="depth ask" style="width:38%"></div><span class="px">0.7841</span></div>
-          <div class="bkrow"><span class="side ask">SELL</span><div class="depth ask" style="width:24%"></div><span class="px">0.7830</span></div>
-          <div class="bkrow"><span class="side bid">BUY</span><div class="depth bid" style="width:55%"></div><span class="px">0.7808</span></div>
-          <div class="bkrow"><span class="side bid">BUY</span><div class="depth bid" style="width:31%"></div><span class="px">0.7795</span></div>
+        <div class="pf">
+          <div class="pfrow head"><span>asset</span><span>qty</span><span>price</span><span style="text-align:right">value</span></div>
+          <div class="pfrow"><b>USDC</b><span>350.00</span><span>$1.0000</span><span style="text-align:right">$350.00</span></div>
+          <div class="pfrow"><b>SUI</b><span>950.00</span><span>$0.6713</span><span style="text-align:right">$637.74</span></div>
+          <div class="pfrow"><b>DEEP</b><span>300.00</span><span class="dim">—</span><span style="text-align:right" class="dim">—</span></div>
+          <div class="pfrow"><b>WAL</b><span>10.00</span><span>$0.0221</span><span style="text-align:right">$0.22</span></div>
         </div>
         <div class="foot">
-          <span class="pill hold">HOLD</span>
-          <span class="pill ok">QUANT ENGINE</span>
           <span class="pill dim">VOLATILITY_HARVEST</span>
-          <span class="dim">DeepBook V3 · gRPC</span>
+          <span class="dim">sell $0.6861 / buy $0.6592 · 4 open</span>
+          <span class="sample">SAMPLE DATA</span>
         </div>
       </div>
     </div>
@@ -366,6 +326,7 @@
         consecutive-loss brakes are built in.</p>
       </div>
     </div>
+    <p class="faq-more" style="margin-top:36px"><a href="/blog/inside-the-kit-readme.html">Read the actual README →</a></p>
   </div>
 </section>
 
@@ -518,20 +479,20 @@
     <div class="kicker">FAQ</div>
     <h2>Straight answers.</h2>
     <div class="faq" style="margin-top:40px">
-      <details>
+<details>
         <summary>Does this bot make money?</summary>
         <p>No claims are made — and none should be. This kit sells execution
         infrastructure and implementation know-how for DeepBook V3. The bundled
         strategies are reference implementations for study and extension, not a
         promise of profit. Trading digital assets involves real risk of loss.</p>
       </details>
-      <details>
+<details>
         <summary>What do I need to run it?</summary>
         <p>Node.js 20+, a Sui wallet with a DeepBook V3 BalanceManager object,
         and a small amount of SUI for gas. A DeepSeek API key and Ollama are
         optional — the deterministic quant engine runs without any LLM.</p>
       </details>
-      <details>
+<details>
         <summary>How is access delivered?</summary>
         <p>Connect a Sui wallet (Slush, Sui Wallet, etc.), pay $100 USDC
         on-chain, then send the transaction digest and your GitHub username
@@ -541,21 +502,7 @@
         <p>Delivery is instant: our Telegram bot verifies the digest on-chain
         and sends your GitHub invite within seconds.</p>
       </details>
-      <details>
-        <summary>Do early buyers get anything extra?</summary>
-        <p>Yes. Buyers who register their email address (optional — just include
-        it with your digest + GitHub username) get priority invitations and
-        early-access offers when extended editions of the kit are released.
-        Registration is also how you'll hear about major updates pushed to the
-        repo.</p>
-      </details>
-      <details>
-        <summary>Which pools does it trade?</summary>
-        <p>The execution layer is pool-agnostic. The reference config concentrates
-        on SUI/USDC for depth and treats satellite pools (DEEP, WAL, USDSUI, NS)
-        as cleanup targets — a pattern you can extend.</p>
-      </details>
-      <details>
+<details>
         <summary>What is the refund policy?</summary>
         <p>Payments are made on-chain in USDC and cannot be reversed. As this
         is digital source access delivered in full, <strong>all sales are final
@@ -563,47 +510,16 @@
         is a fault on our side (e.g., payment verified but the repo invite was
         never delivered). If in doubt, please ask before buying.</p>
       </details>
-      <details>
-        <summary>Can I redistribute or resell it?</summary>
-        <p>No. The license grants personal use only — use, read, and modify for
-        yourself. Public redistribution and resale are prohibited. See the
-        LICENSE file in the repo.</p>
-      </details>
-      <details>
-        <summary>Is it production-tested?</summary>
-        <p>The codebase is a snapshot of a bot that has run live on Sui mainnet.
-        That said, your environment differs — the README is explicit that live
-        operation is your responsibility. Start small, watch the dashboard,
-        and keep the kill-switch script handy.</p>
-      </details>
-      <details>
-        <summary>Which network and asset do you accept?</summary>
-        <p>USDC on <strong>Sui mainnet only</strong>. The checkout signs a single
-        transaction that transfers exactly $100 USDC from your wallet to the
-        seller's Sui address — no other chains or tokens are supported.</p>
-      </details>
-      <details>
-        <summary>Why a one-time payment, not a subscription?</summary>
-        <p>Because we'd rather reach more builders at a lower price. A single
-        $100 payment keeps the kit accessible to individuals, and it includes
-        every future commit on main — no monthly drip, no tier gates.</p>
-      </details>
-      <details>
-        <summary>Is this an official Sui or DeepBook product?</summary>
-        <p>No. SuiKit is an independent project and is not affiliated with,
-        endorsed, or sponsored by Mysten Labs, the Sui Foundation, or DeepBook.
-        Sui and DeepBook are trademarks of their respective owners; references
-        here are descriptive only.</p>
-      </details>
-      <details>
+<details>
         <summary>How can I ask a question before buying?</summary>
         <p>Message us on <a href="https://t.me/sui_kit_bot" target="_blank"
         rel="noopener">Telegram</a> for the fastest reply — questions about what
         the kit covers, compatibility, or the purchase flow are all welcome.
-        You can also email <a href="mailto:contact@suikit.dev">contact@suikit.dev</a>.
+        You can also use the <a href="/contact.html">contact form</a>.
         We answer technical questions, but not financial or investment advice.</p>
       </details>
     </div>
+    <p class="faq-more"><a href="/faq.html">See all questions →</a></p>
   </div>
 </section>
 
@@ -614,10 +530,9 @@
     <div class="kicker">Updates</div>
     <h2>Engineering notes.</h2>
       <ul class="news-list">
-        <li><a class="news-item" href="/blog/what-is-suikit-how-to-buy.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>What is SuiKit — and how to buy it</strong><br>A source-available development kit for DeepBook V3 on Sui — what you get, what it is not, and the step-by-step purchase flow.</span></a></li>
+                <li><a class="news-item" href="/blog/inside-the-kit-readme.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>Inside the kit — excerpts from the actual README</strong><br>Verbatim excerpts from the README that ships in the private repo — the problems solved, architecture, and directory layout.</span></a></li>
         <li><a class="news-item" href="/blog/deepbook-moveabort-paywithdeep.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>MoveAbort code 3 — the silent pay_with_deep failure every bot hits</strong><br>The most common silent order failure on DeepBook V3 is a DEEP fee balance problem — how to detect it and the automatic fallback that fixes it.</span></a></li>
         <li><a class="news-item" href="/blog/sui-jsonrpc-graphql-migration.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>Sui deprecated public JSON-RPC — migrating payment verification to GraphQL</strong><br>The fulfillment bot started returning “Method not found” overnight — here is the exact migration that fixed it.</span></a></li>
-        <li><a class="news-item" href="/blog/deepbook-balancemanager-locked-balances.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>BalanceManager — free vs locked vs settled</strong><br>Your balance lives in three states — reading only one is how bots lose track of their own money. The settled-sweep pattern that fixes it.</span></a></li>
       </ul>
       <a class="news-all" href="/blog/">All posts →</a>
   </div>
@@ -658,7 +573,7 @@
       <div>
         <h4>Contact</h4>
         <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
-        <a href="mailto:contact@suikit.dev">contact@suikit.dev</a>
+        <a href="/contact.html">Contact form</a>
         <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
         <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
       </div>

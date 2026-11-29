@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>키트 내부 — 실제 README 발췌 | SuiKit 블로그</title>
+<meta name="description" content="구매자는 비공개 리포지토리 전체를 받습니다 — 간접 설명 대신, 포함된 README.md의 실제 발췌를 보여줍니다: 해결된 문제, 아키텍처, 디렉터리 구조, 검증 명령.">
+<link rel="canonical" href="https://suikit.dev/blog/inside-the-kit-readme.ko.html">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/blog/inside-the-kit-readme.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/inside-the-kit-readme.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/inside-the-kit-readme.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/inside-the-kit-readme.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/css/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepBook V3 BalanceManager — free vs locked vs settled, and where your balance actually is">
+<meta property="og:description" content="Your wallet shows the funds, but your bot aborts with insufficient balance — or fills never come back. On DeepBook V3 your balance lives in a BalanceManager with three states. How free, locked, and settled actually work, and the settled-sweep pattern that keeps funds moving.">
+<meta property="og:url" content="https://suikit.dev/blog/inside-the-kit-readme.ko.html">
+<meta property="og:image" content="https://suikit.dev/blog/img/og-inside-the-kit-readme.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "키트 내부 — 실제 README 발췌",
+  "description": "비공개 리포지토리에 포함된 README.md 발췌: 해결된 문제, 아키텍처, 디렉터리 구조, 검증 명령.",
+  "datePublished": "2026-11-29",
+  "inLanguage": "ko",
+  "image": "https://suikit.dev/og.png",
+  "mainEntityOfPage": "https://suikit.dev/blog/inside-the-kit-readme.ko.html",
+  "author": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "SuiKit Blog",
+    "url": "https://suikit.dev/blog/"
+  }
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/#what">The Kit</a>
+      <a href="/#inside">Inside</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/blog/">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/blog/inside-the-kit-readme.html">EN</option><option value="/blog/inside-the-kit-readme.pt.html">PT</option><option value="/blog/inside-the-kit-readme.ko.html" selected>KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>지갑 연결 및 결제<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+
+<article class="post container">
+  <p class="post-meta"><time datetime="2026-11-29">2026.11</time> · 엔지니어링 · 5분 분량</p>
+  <h1>키트 내부 — 실제 README 발췌</h1>
+
+  <p>구매자는 전체 리포지토리를 받습니다 — README, 문서, 테스트, 전략 명세.
+  간접 설명 대신 이 글은 포함된 <code>README.md</code>의 실제 발췌를 보여줍니다.
+  길이만 줄였고 마케팅용으로 재작성하지 않았습니다. <em>README 본문은 영어입니다.</em></p>
+
+  <h2>이 키트가 무엇이고 무엇이 아닌지</h2>
+  <blockquote>
+    <p><strong>What this kit is</strong>: infrastructure and working code you
+    can study, fork, and adapt to build your own on-chain strategies on
+    DeepBook V3.</p>
+    <p><strong>What this kit is not</strong>: a profit-generating machine,
+    investment advice, or a managed product.</p>
+  </blockquote>
+
+  <h2>이 키트가 존재하는 이유</h2>
+  <p>DeepBook V3 keeps all order state on-chain inside a
+  <code>BalanceManager</code> object. Getting a bot to run reliably against it
+  requires solving problems the official docs only hint at. This kit ships
+  working answers:</p>
+  <ul>
+    <li><strong>BalanceManager free / locked / settled lifecycle</strong> —
+    funds placed into orders are <em>locked</em>, fills land in
+    <em>settled</em>, and only <em>free</em> balances are usable. The kit reads
+    all three states and sweeps settled balances back to free inside the same
+    transaction as order placement.</li>
+    <li><strong>Atomic cancel + place</strong> — every re-grid is a single
+    Programmable Transaction Block (PTB):
+    <code>generate_proof_as_owner</code> → <code>cancel_all_orders</code> →
+    <code>withdraw_settled_amounts</code> → N × <code>place_limit_order</code>
+    → <code>withdraw_settled_amounts</code> again.</li>
+    <li><strong>Object-version discipline</strong> — every executed TX mutates
+    the shared BalanceManager, so its version changes on success <em>and</em>
+    on MoveAbort. An in-memory version/digest cache is updated from every TX
+    result, eliminating version-conflict cascades.</li>
+    <li><strong>MoveAbort code=3 (insufficient DEEP fee) avoidance</strong> —
+    orders are placed with <code>pay_with_deep=false</code> and a configurable
+    DEEP fee buffer is preserved during cleanup.</li>
+    <li><strong>7-day order TTL with auto re-extension</strong> — orders older
+    than <code>orderRefreshAgeMs</code> are automatically re-placed at the same
+    price before they die on-chain.</li>
+    <li><strong>Direct gRPC connectivity</strong> — Sui's public JSON-RPC is
+    sunset. A compatibility wrapper maps <code>SuiGrpcClient</code> onto the
+    legacy <code>SuiClient</code> API surface, so no strategy code had to
+    change.</li>
+    <li><strong>Never touch the book on bad data</strong> — when price or
+    balance reads fail, the engine refuses to place <em>or</em> cancel orders.
+    Stale frozen prices are blacklisted.</li>
+    <li><strong>Fill detection &amp; cost basis</strong> — fills are detected
+    by diffing free/locked/settled balances between loop iterations; realized
+    PnL and a hold-vs-bot benchmark are tracked.</li>
+    <li><strong>Operational hardening</strong> — PID lock, crash guard with
+    auto-restart, keepalive heartbeat, immediate log flushing.</li>
+    <li><strong>Observability</strong> — live HTML dashboard plus Telegram fill
+    alerts, daily digest, and remote commands.</li>
+  </ul>
+
+  <h2>아키텍처 요약</h2>
+  <pre>bot_deepbook.mjs  (5-min main loop)
+   │
+   ├─ SuiClient (src/lib/suiClient.js)        gRPC transport, legacy API shape
+   ├─ DeepBookService (src/services/)         atomic cancel+place PTBs, settles, gas sweep
+   ├─ portfolioStats (src/utils/)             free + locked + settled BalanceManager reads
+   ├─ LlmStrategyService                      decision batch every 15 min (or ±1.2% move)
+   │     └─ MultiAgentDecisionEngine          5-phase quant engine + single DeepSeek overlay
+   ├─ TelegramService                         fills, digest, remote control
+   └─ writeLiveDashboard                      logs/latest.html live dashboard</pre>
+  <p>The decision core is a <strong>deterministic 5-phase quant engine</strong>
+  that consumes price, volatility, z-scores, 20d-high distance, 4h/1h momentum
+  and fill history. A <strong>single</strong> DeepSeek API call optionally
+  overlays a regime/size adjustment — the bot keeps running on quant decisions
+  alone if the API is down.</p>
+
+  <h2>디렉터리 구조</h2>
+  <pre>bot_deepbook.mjs            Main loop &amp; order orchestration (~2,800 lines)
+cancel_all_orders.mjs       Emergency cancel-all utility
+src/
+  lib/                      gRPC client wrapper, pool constants, strategy policy,
+                            order-clip helpers, logging
+  services/                 DeepBookService (execution), LlmStrategyService,
+                            MultiAgentDecisionEngine (quant + DeepSeek overlay),
+                            NewsService, TelegramService, ShadowComparisonService
+  agent/                    Orchestrator, regime machine, risk manager,
+                            SLA tracker, error watcher, performance learner
+  strategies/               ProfitMaximizerStrategy, LadderStrategy
+  prediction/               Price predictors &amp; analyzers (SUI focus)
+  utils/                    portfolioStats (free/locked/settled), trailing
+                            manager, live dashboard writer
+scripts/                    create_balance_manager, verify_grpc,
+                            check_balance_manager, telegram_control,
+                            daily strategy batch, git-deploy helpers
+tests/                      node:test suites (npm test — 31 passing)
+docs/ARCHITECTURE.md        Deep-dive on the engine &amp; execution design
+STRATEGY.md                 The live strategy spec
+TELEGRAM.md                 Telegram bot setup &amp; commands</pre>
+
+  <h2>거래 전에 검증</h2>
+  <p>단 한 건의 주문도 위험에 노출하기 전에 연결을 확인할 수 있도록
+  읽기 전용 검증 스크립트가 포함됩니다:</p>
+  <pre>node scripts/verify_grpc.mjs              # steps 1–4: read-only checks
+node scripts/verify_grpc.mjs --cancel     # step 5: submits one cancel TX
+node scripts/verify_grpc.mjs --cancel --buy   # step 6: one ≤$10 test buy
+node scripts/check_balance_manager.mjs    # dump BalanceManager structure</pre>
+
+  <h2>여기에 없는 것</h2>
+  <p>전체 README, <code>docs/GETTING_STARTED.md</code> 가이드,
+  <code>docs/ARCHITECTURE.md</code> 엔진 상세, <code>STRATEGY.md</code> 라이브
+  전략 명세, <code>TELEGRAM.md</code>, 전체 <code>.env.example</code>,
+  31개 테스트 스위트가 모두 리포지토리에 포함됩니다 — main의 향후 모든
+  커밋과 함께.</p>
+
+  <p class="post-outro">SuiKit은 DeepBook V3 봇 소스 키트입니다 — 위에 나열된 모든 것이 포함되며 main의 향후 커밋도 함께 제공됩니다. <a href="/index.ko.html">키트 보기 →</a></p>
+  <p><a href="/blog/index.ko.html">← 모든 글로 돌아가기</a></p>
+  <p class="share">공유: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Finside-the-kit-readme.ko.html&text=%ED%82%A4%ED%8A%B8+%EB%82%B4%EB%B6%80+%E2%80%94+%EC%8B%A4%EC%A0%9C+README+%EB%B0%9C%EC%B7%8C" target="_blank" rel="noopener">X</a></p>
+  <div class="related">
+    <h4>블로그의 다른 글</h4>
+    <a href="/blog/what-is-suikit-how-to-buy.ko.html">SuiKit이란 — 그리고 구매 방법</a>
+    <a href="/blog/deepbook-balancemanager-locked-balances.ko.html">DeepBook V3 BalanceManager — free·locked·settled</a>
+    <a href="/blog/deepbook-moveabort-paywithdeep.ko.html">DeepBook V3 MoveAbort code 3 — pay_with_deep의 조용한 실패</a>
+  </div>
+</article>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/#what">The Kit</a>
+        <a href="/#inside">What's inside</a>
+        <a href="/#get">Get access</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h4>Protocol</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>Network</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/legal.html">Terms &amp; Privacy</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pay with Sui wallet">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · private repo access</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">Choose a Sui wallet to continue.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">Paying as <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">You'll sign one transaction: <strong>$100 USDC → seller</strong>.
+      Gas is paid in SUI by your wallet as usual.</p>
+      <button class="btn btn-ink" id="pay-btn">Pay $100 USDC</button>
+      <p class="sec-note">🔒 Signature covers this USDC transfer only.<br>Never share your seed phrase — we never ask.</p>
+      <button class="link-btn" id="pay-back">← choose a different wallet</button>
+      <p class="muted small">Already paid from a different wallet? Just send the
+      digest to <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a> — no need to pay again.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>Payment sent.</strong></p>
+      <p class="muted small">Transaction digest:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">copy</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">view on suiscan ↗</a>
+      </div>
+      <div class="done-note">
+        <p>To finish access, open our Telegram bot — your digest is attached
+        automatically. It verifies the payment and asks for your
+        <strong>GitHub username</strong> (optionally your <strong>email</strong>
+        for priority invites). The invite usually arrives within a minute.
+        If anything goes wrong, message the bot — a human reads it.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Open Telegram bot →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>Something went wrong</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">try again</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">Connected: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">disconnect</button>
+    </div>
+    <p class="pay-foot">Payments settle on-chain to the seller's address. No custody, no card data.
+    We only ever request a signature for the USDC transfer — we will never ask
+    for your seed phrase or private key.</p>
+  </div>
+</div>
+
+
+<script type="module" src="/js/main.js"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script>
+</body>
+</html>

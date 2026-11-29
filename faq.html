@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — SuiKit</title>
+<meta name="description" content="All pre-purchase questions about the SuiKit DeepBook V3 bot source kit — delivery, requirements, refunds, licensing, and contact.">
+<!-- OGP / social preview -->
+<meta property="og:title" content="Sui DeepBook V3 Bot Kit — Automated trading on Sui, minus the tuning">
+<meta property="og:description" content="Production-shaped DeepBook V3 bot development kit. Execution infrastructure, quant decision layer, ops tooling. $100 USDC · source access.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://suikit.dev/faq.html">
+<meta property="og:url" content="https://suikit.dev/faq.html">
+<meta property="og:image" content="https://suikit.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sui DeepBook V3 Bot Kit">
+<meta name="twitter:description" content="DeepBook V3 execution infrastructure + quant decision layer + ops tooling. $100 USDC, sold as source.">
+<meta name="twitter:image" content="https://suikit.dev/og.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/faq.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/faq.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/faq.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/faq.html">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this bot make money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No claims are made — and none should be. This kit sells execution infrastructure and implementation know-how for DeepBook V3. The bundled strategies are reference implementations for study and extension, not a promise of profit. Trading digital assets involves real risk of loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I need to run it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Node.js 20+, a Sui wallet with a DeepBook V3 BalanceManager object, and a small amount of SUI for gas. A DeepSeek API key and Ollama are optional — the deterministic quant engine runs without any LLM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is access delivered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connect a Sui wallet (Slush, Sui Wallet, etc.), pay $100 USDC on-chain, then send the transaction digest and your GitHub username via the link shown after payment. Once the payment is verified on-chain, you'll be invited to the private repository — with read access to main, including all documentation and future commits. Delivery is instant: our Telegram bot verifies the digest on-chain and sends your GitHub invite within seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do early buyers get anything extra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Buyers who register their email address (optional — just include it with your digest + GitHub username) get priority invitations and early-access offers when extended editions of the kit are released. Registration is also how you'll hear about major updates pushed to the repo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which pools does it trade?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The execution layer is pool-agnostic. The reference config concentrates on SUI/USDC for depth and treats satellite pools (DEEP, WAL, USDSUI, NS) as cleanup targets — a pattern you can extend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the refund policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Payments are made on-chain in USDC and cannot be reversed. As this is digital source access delivered in full, all sales are final — no refunds once the payment is verified. The only exception is a fault on our side (e.g., payment verified but the repo invite was never delivered). If in doubt, please ask before buying."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I redistribute or resell it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The license grants personal use only — use, read, and modify for yourself. Public redistribution and resale are prohibited. See the LICENSE file in the repo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it production-tested?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The codebase is a snapshot of a bot that has run live on Sui mainnet. That said, your environment differs — the README is explicit that live operation is your responsibility. Start small, watch the dashboard, and keep the kill-switch script handy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which network and asset do you accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "USDC on Sui mainnet only. The checkout signs a single transaction that transfers exactly $100 USDC from your wallet to the seller's Sui address — no other chains or tokens are supported."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why a one-time payment, not a subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because we'd rather reach more builders at a lower price. A single $100 payment keeps the kit accessible to individuals, and it includes every future commit on main — no monthly drip, no tier gates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this an official Sui or DeepBook product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. SuiKit is an independent project and is not affiliated with, endorsed, or sponsored by Mysten Labs, the Sui Foundation, or DeepBook. Sui and DeepBook are trademarks of their respective owners; references here are descriptive only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I ask a question before buying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Message us on Telegram for the fastest reply — questions about what the kit covers, compatibility, or the purchase flow are all welcome. You can also use the contact form at suikit.dev/contact.html. We answer technical questions, but not financial or investment advice."
+      }
+    }
+  ]
+}
+</script>
+<meta name="google-site-verification" content="1NvJtywhXcwcG0xbnTd3VVzF3WSsMH86I9o2vejpPd4" />
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/#what">The Kit</a>
+      <a href="/#inside">Inside</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/blog/">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/faq.html" selected>EN</option><option value="/faq.pt.html">PT</option><option value="/faq.ko.html">KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>Connect Wallet &amp; Pay<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+<header class="blog-hero">
+  <div class="container">
+    <div class="kicker">FAQ</div>
+    <h1 class="blog-h1">Frequently asked questions.</h1>
+    <p class="blog-sub">Every question we get asked before someone buys — answered straight.</p>
+  </div>
+</header>
+
+<main class="container" style="padding-top:20px;padding-bottom:90px">
+  <div class="faq">
+<details>
+        <summary>Does this bot make money?</summary>
+        <p>No claims are made — and none should be. This kit sells execution
+        infrastructure and implementation know-how for DeepBook V3. The bundled
+        strategies are reference implementations for study and extension, not a
+        promise of profit. Trading digital assets involves real risk of loss.</p>
+      </details>
+<details>
+        <summary>What do I need to run it?</summary>
+        <p>Node.js 20+, a Sui wallet with a DeepBook V3 BalanceManager object,
+        and a small amount of SUI for gas. A DeepSeek API key and Ollama are
+        optional — the deterministic quant engine runs without any LLM.</p>
+      </details>
+<details>
+        <summary>How is access delivered?</summary>
+        <p>Connect a Sui wallet (Slush, Sui Wallet, etc.), pay $100 USDC
+        on-chain, then send the transaction digest and your GitHub username
+        via the link shown after payment. Once the payment is verified
+        on-chain, you'll be invited to the private repository — with read
+        access to main, including all documentation and future commits.</p>
+        <p>Delivery is instant: our Telegram bot verifies the digest on-chain
+        and sends your GitHub invite within seconds.</p>
+      </details>
+<details>
+        <summary>Do early buyers get anything extra?</summary>
+        <p>Yes. Buyers who register their email address (optional — just include
+        it with your digest + GitHub username) get priority invitations and
+        early-access offers when extended editions of the kit are released.
+        Registration is also how you'll hear about major updates pushed to the
+        repo.</p>
+      </details>
+<details>
+        <summary>Which pools does it trade?</summary>
+        <p>The execution layer is pool-agnostic. The reference config concentrates
+        on SUI/USDC for depth and treats satellite pools (DEEP, WAL, USDSUI, NS)
+        as cleanup targets — a pattern you can extend.</p>
+      </details>
+<details>
+        <summary>What is the refund policy?</summary>
+        <p>Payments are made on-chain in USDC and cannot be reversed. As this
+        is digital source access delivered in full, <strong>all sales are final
+        — no refunds</strong> once the payment is verified. The only exception
+        is a fault on our side (e.g., payment verified but the repo invite was
+        never delivered). If in doubt, please ask before buying.</p>
+      </details>
+<details>
+        <summary>Can I redistribute or resell it?</summary>
+        <p>No. The license grants personal use only — use, read, and modify for
+        yourself. Public redistribution and resale are prohibited. See the
+        LICENSE file in the repo.</p>
+      </details>
+<details>
+        <summary>Is it production-tested?</summary>
+        <p>The codebase is a snapshot of a bot that has run live on Sui mainnet.
+        That said, your environment differs — the README is explicit that live
+        operation is your responsibility. Start small, watch the dashboard,
+        and keep the kill-switch script handy.</p>
+      </details>
+<details>
+        <summary>Which network and asset do you accept?</summary>
+        <p>USDC on <strong>Sui mainnet only</strong>. The checkout signs a single
+        transaction that transfers exactly $100 USDC from your wallet to the
+        seller's Sui address — no other chains or tokens are supported.</p>
+      </details>
+<details>
+        <summary>Why a one-time payment, not a subscription?</summary>
+        <p>Because we'd rather reach more builders at a lower price. A single
+        $100 payment keeps the kit accessible to individuals, and it includes
+        every future commit on main — no monthly drip, no tier gates.</p>
+      </details>
+<details>
+        <summary>Is this an official Sui or DeepBook product?</summary>
+        <p>No. SuiKit is an independent project and is not affiliated with,
+        endorsed, or sponsored by Mysten Labs, the Sui Foundation, or DeepBook.
+        Sui and DeepBook are trademarks of their respective owners; references
+        here are descriptive only.</p>
+      </details>
+<details>
+        <summary>How can I ask a question before buying?</summary>
+        <p>Message us on <a href="https://t.me/sui_kit_bot" target="_blank"
+        rel="noopener">Telegram</a> for the fastest reply — questions about what
+        the kit covers, compatibility, or the purchase flow are all welcome.
+        You can also use the <a href="/contact.html">contact form</a>.
+        We answer technical questions, but not financial or investment advice.</p>
+      </details>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/#what">The Kit</a>
+        <a href="/#inside">What's inside</a>
+        <a href="#get">Get access</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h4>Protocol</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>Network</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="legal.html">Terms &amp; Privacy</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pay with Sui wallet">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · private repo access</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">Choose a Sui wallet to continue.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">Paying as <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">You'll sign one transaction: <strong>$100 USDC → seller</strong>.
+      Gas is paid in SUI by your wallet as usual.</p>
+      <button class="btn btn-ink" id="pay-btn">Pay $100 USDC</button>
+      <p class="sec-note">🔒 Signature covers this USDC transfer only.<br>Never share your seed phrase — we never ask.</p>
+      <button class="link-btn" id="pay-back">← choose a different wallet</button>
+      <p class="muted small">Already paid from a different wallet? Just send the
+      digest to <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a> — no need to pay again.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>Payment sent.</strong></p>
+      <p class="muted small">Transaction digest:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">copy</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">view on suiscan ↗</a>
+      </div>
+      <div class="done-note">
+        <p>To finish access, open our Telegram bot — your digest is attached
+        automatically. It verifies the payment and asks for your
+        <strong>GitHub username</strong> (optionally your <strong>email</strong>
+        for priority invites). The invite usually arrives within a minute.
+        If anything goes wrong, message the bot — a human reads it.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Open Telegram bot →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>Something went wrong</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">try again</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">Connected: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">disconnect</button>
+    </div>
+    <p class="pay-foot">Payments settle on-chain to the seller's address. No custody, no card data.
+    We only ever request a signature for the USDC transfer — we will never ask
+    for your seed phrase or private key.</p>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script><!-- End Cloudflare Web Analytics -->
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<script>
+const _tt=document.getElementById('toTop');
+addEventListener('scroll',()=>_tt.classList.toggle('show',scrollY>400),{passive:true});
+_tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body>
+</html>

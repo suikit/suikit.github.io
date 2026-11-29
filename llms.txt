@@ -39,7 +39,15 @@ reference code instead of guesses.
 - Payments: USDC on Sui mainnet; all sales final (no refunds)
 - Independence: not affiliated with, endorsed, or sponsored by Mysten Labs
   or the Sui Foundation
-- Contact: Telegram bot @sui_kit_bot · contact@suikit.dev
+- Contact: Telegram bot @sui_kit_bot · https://suikit.dev/contact.html
+
+## Contact
+
+- https://suikit.dev/contact.html — contact form (EN, PT, KO) → replies via Telegram
+
+## FAQ
+
+- https://suikit.dev/faq.html — all pre-purchase questions (EN, PT, KO)
 
 ## Blog (engineering notes)
 
@@ -48,3 +56,4 @@ reference code instead of guesses.
 - https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html — Sui JSON-RPC deprecation → GraphQL migration guide
 - https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html — MoveAbort code 3 / pay_with_deep silent order failure fix
 - https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html — BalanceManager free/locked/settled states & settled-sweep pattern
+- https://suikit.dev/blog/inside-the-kit-readme.html — verbatim excerpts from the README that ships in the private repo

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — SuiKit</title>
+<meta name="description" content="Contact the SuiKit team — pre-purchase questions, compatibility checks, and DeepBook V3 edge cases.">
+<!-- OGP / social preview -->
+<meta property="og:title" content="Sui DeepBook V3 Bot Kit — Automated trading on Sui, minus the tuning">
+<meta property="og:description" content="Production-shaped DeepBook V3 bot development kit. Execution infrastructure, quant decision layer, ops tooling. $100 USDC · source access.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://suikit.dev/contact.html">
+<meta property="og:url" content="https://suikit.dev/contact.html">
+<meta property="og:image" content="https://suikit.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sui DeepBook V3 Bot Kit">
+<meta name="twitter:description" content="DeepBook V3 execution infrastructure + quant decision layer + ops tooling. $100 USDC, sold as source.">
+<meta name="twitter:image" content="https://suikit.dev/og.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/contact.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/contact.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/contact.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/contact.html">
+<link rel="stylesheet" href="css/style.css">
+<meta name="google-site-verification" content="1NvJtywhXcwcG0xbnTd3VVzF3WSsMH86I9o2vejpPd4" />
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/#what">The Kit</a>
+      <a href="/#inside">Inside</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/blog/">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/contact.html" selected>EN</option><option value="/contact.pt.html">PT</option><option value="/contact.ko.html">KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>Connect Wallet &amp; Pay<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+<header class="blog-hero">
+  <div class="container">
+    <div class="kicker">CONTACT</div>
+    <h1 class="blog-h1">Ask us anything.</h1>
+    <p class="blog-sub">Pre-purchase questions, compatibility checks, edge cases — a human reads every message.</p>
+  </div>
+</header>
+
+<main class="container" style="padding-top:20px;padding-bottom:90px">
+  <form class="cform" id="cform">
+    <label>Name <span class="dim">(optional)</span>
+      <input name="name" type="text" maxlength="80" autocomplete="name">
+    </label>
+    <label>Email or Telegram <span class="req">*</span>
+      <input name="contact" type="text" required maxlength="120" placeholder="you@example.com or @handle">
+    </label>
+    <label>Message <span class="req">*</span>
+      <textarea name="message" required rows="7" maxlength="4000"></textarea>
+    </label>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn btn-ink" type="submit">Send →</button>
+    <p class="form-status" id="cform-status"></p>
+  </form>
+  <p class="muted small cform-alt">Prefer chat? <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a></p>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/#what">The Kit</a>
+        <a href="/#inside">What's inside</a>
+        <a href="#get">Get access</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h4>Protocol</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>Network</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="legal.html">Terms &amp; Privacy</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pay with Sui wallet">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · private repo access</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">Choose a Sui wallet to continue.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">Paying as <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">You'll sign one transaction: <strong>$100 USDC → seller</strong>.
+      Gas is paid in SUI by your wallet as usual.</p>
+      <button class="btn btn-ink" id="pay-btn">Pay $100 USDC</button>
+      <p class="sec-note">🔒 Signature covers this USDC transfer only.<br>Never share your seed phrase — we never ask.</p>
+      <button class="link-btn" id="pay-back">← choose a different wallet</button>
+      <p class="muted small">Already paid from a different wallet? Just send the
+      digest to <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a> — no need to pay again.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>Payment sent.</strong></p>
+      <p class="muted small">Transaction digest:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">copy</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">view on suiscan ↗</a>
+      </div>
+      <div class="done-note">
+        <p>To finish access, open our Telegram bot — your digest is attached
+        automatically. It verifies the payment and asks for your
+        <strong>GitHub username</strong> (optionally your <strong>email</strong>
+        for priority invites). The invite usually arrives within a minute.
+        If anything goes wrong, message the bot — a human reads it.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Open Telegram bot →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>Something went wrong</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">try again</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">Connected: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">disconnect</button>
+    </div>
+    <p class="pay-foot">Payments settle on-chain to the seller's address. No custody, no card data.
+    We only ever request a signature for the USDC transfer — we will never ask
+    for your seed phrase or private key.</p>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script><!-- End Cloudflare Web Analytics -->
+  const T = {"sending": "Sending…", "ok": "Sent — we reply within a day or two.", "err": "Send failed — try Telegram or email instead."};
+<script>
+  const T = {"sending": "Sending…", "ok": "Sent — we reply within a day or two.", "err": "Send failed — try Telegram or email instead."};
+document.getElementById('cform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, st = document.getElementById('cform-status');
+  st.textContent = T.sending; st.className = 'form-status';
+  f.querySelector('button').disabled = true;
+  try {
+    const r = await fetch('https://suikit-invite-bot.homare1984.workers.dev/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        name: f.name.value, contact: f.contact.value,
+        message: f.message.value, website: f.website.value,
+      }),
+    });
+    const j = await r.json();
+    st.textContent = j.ok ? T.ok : T.err;
+    st.className = 'form-status ' + (j.ok ? 'ok' : 'err');
+    if (j.ok) f.reset();
+  } catch {
+    st.textContent = T.err; st.className = 'form-status err';
+  }
+  f.querySelector('button').disabled = false;
+});
+</script>
+</body>
+</html>

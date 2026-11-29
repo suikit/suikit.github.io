@@ -41,6 +41,14 @@
 
 <main class="container">
   <ul class="post-list">
+      <li>
+        <a href="/blog/inside-the-kit-readme.pt.html">
+        <span class="post-date">Nov 2026</span>
+        <div class="post-title">Dentro do kit — trechos do README de verdade</div>
+        <p class="post-excerpt">Trechos do README.md que acompanha o repositório privado: problemas resolvidos, arquitetura, estrutura e verificação.</p>
+        </a>
+      </li>
+
     <li>
       <a href="/blog/what-is-suikit-how-to-buy.pt.html">
         <span class="post-date">Nov 2026</span>
@@ -95,7 +103,7 @@
       <div>
         <h4>Contato</h4>
         <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
-        <a href="mailto:contact@suikit.dev">contact@suikit.dev</a>
+        <a href="/contact.pt.html">Contact form</a>
         <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
         <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -172,5 +180,12 @@
 
 <script type="module" src="/js/main.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script><!-- End Cloudflare Web Analytics -->
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<script>
+const _tt=document.getElementById('toTop');
+addEventListener('scroll',()=>_tt.classList.toggle('show',scrollY>400),{passive:true});
+_tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
 </body>
 </html>
