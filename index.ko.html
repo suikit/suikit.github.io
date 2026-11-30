@@ -176,24 +176,24 @@
       <div class="body">
         <div class="cards">
           <div class="dcard nav-card">
-            <span class="lbl">NET ASSET VALUE</span>
-            <span class="val">$987.96</span>
-            <div class="chips"><span class="chip up">+$4.94 today</span><span class="chip dn">−$39.85 vs start</span></div>
+            <span class="lbl">ENGINE</span>
+            <span class="val">HOLD</span>
+            <div class="chips"><span class="chip up">VOLATILITY_HARVEST</span><span class="chip dim">conf 72</span></div>
           </div>
           <div class="dcard">
-            <span class="lbl">SUI</span>
-            <span class="v2">$0.6713</span>
-            <span class="src">binance</span>
+            <span class="lbl">BALANCES</span>
+            <span class="v2">OK</span>
+            <span class="src">free·locked·settled</span>
           </div>
           <div class="dcard">
-            <span class="lbl">USDC</span>
-            <span class="v2">35.4%</span>
-            <span class="src">idle alloc</span>
+            <span class="lbl">ABORT 3</span>
+            <span class="v2">0</span>
+            <span class="src">fee buffered</span>
           </div>
           <div class="dcard">
-            <span class="lbl">VERDICT</span>
-            <span class="v2 hold">HOLD</span>
-            <span class="src">conf 72</span>
+            <span class="lbl">TRANSPORT</span>
+            <span class="v2">gRPC</span>
+            <span class="src">mainnet</span>
           </div>
         </div>
         <div class="chart">
@@ -280,8 +280,9 @@
       <div class="row">
         <div class="n">02</div>
         <h3>MoveAbort code&nbsp;3 회피</h3>
-        <p>부족하거나 잠긴 DEEP 수수료 잔액을 자동 감지하고 전환
-        <code>pay_with_deep=false</code> — DeepBook V3 주문에서 가장 흔한 조용한 실패입니다.</p>
+        <p>수수료는 항상 주문 자체의 대금에서 지불되며(<code>pay_with_deep=false</code>),
+        설정 가능한 DEEP 버퍼가 정리 과정에서 보존됩니다 — DEEP 잔액이 비거나
+        잠겨도 주문이 조용히 abort되지 않습니다.</p>
       </div>
       <div class="row">
         <div class="n">03</div>
@@ -351,7 +352,7 @@
         <div class="bar"><i></i><i></i><i></i></div>
 <div><span class="dim">$</span> tree -L 2</div>
 <div><span class="ok">Sui_kit/</span></div>
-<div>├── bot_deepbook.mjs        <span class="ok"># 엔진 · 2.8k LOC</span></div>
+<div>├── bot_deepbook.mjs        <span class="ok"># 핵심 실행 엔진</span></div>
 <div>├── src/</div>
 <div>│   ├── services/          <span class="dim"># DeepBook · LLM 브리지 · TG</span></div>
 <div>│   ├── agent/             <span class="dim"># regime · 리스크 · 리포트</span></div>

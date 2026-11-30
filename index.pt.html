@@ -180,24 +180,24 @@
       <div class="body">
         <div class="cards">
           <div class="dcard nav-card">
-            <span class="lbl">NET ASSET VALUE</span>
-            <span class="val">$987.96</span>
-            <div class="chips"><span class="chip up">+$4.94 today</span><span class="chip dn">−$39.85 vs start</span></div>
+            <span class="lbl">ENGINE</span>
+            <span class="val">HOLD</span>
+            <div class="chips"><span class="chip up">VOLATILITY_HARVEST</span><span class="chip dim">conf 72</span></div>
           </div>
           <div class="dcard">
-            <span class="lbl">SUI</span>
-            <span class="v2">$0.6713</span>
-            <span class="src">binance</span>
+            <span class="lbl">BALANCES</span>
+            <span class="v2">OK</span>
+            <span class="src">free·locked·settled</span>
           </div>
           <div class="dcard">
-            <span class="lbl">USDC</span>
-            <span class="v2">35.4%</span>
-            <span class="src">idle alloc</span>
+            <span class="lbl">ABORT 3</span>
+            <span class="v2">0</span>
+            <span class="src">fee buffered</span>
           </div>
           <div class="dcard">
-            <span class="lbl">VERDICT</span>
-            <span class="v2 hold">HOLD</span>
-            <span class="src">conf 72</span>
+            <span class="lbl">TRANSPORT</span>
+            <span class="v2">gRPC</span>
+            <span class="src">mainnet</span>
           </div>
         </div>
         <div class="chart">
@@ -294,9 +294,10 @@
       <div class="row">
         <div class="n">02</div>
         <h3>Contorno do MoveAbort code&nbsp;3</h3>
-        <p>Detecta automaticamente saldo DEEP insuficiente ou bloqueado para taxas e muda para
-        <code>pay_with_deep=false</code> — a falha silenciosa mais comum
-        ao colocar ordens no DeepBook V3.</p>
+        <p>As taxas são sempre pagas nos fundos da própria ordem
+        (<code>pay_with_deep=false</code>), e um buffer de DEEP configurável é
+        preservado na limpeza — saldo DEEP vazio ou bloqueado nunca aborta o
+        envio silenciosamente.</p>
       </div>
       <div class="row">
         <div class="n">03</div>
@@ -378,7 +379,7 @@
         <div class="bar"><i></i><i></i><i></i></div>
 <div><span class="dim">$</span> tree -L 2</div>
 <div><span class="ok">Sui_kit/</span></div>
-<div>├── bot_deepbook.mjs        <span class="ok"># motor · 2,8k LOC</span></div>
+<div>├── bot_deepbook.mjs        <span class="ok"># motor de execução principal</span></div>
 <div>├── src/</div>
 <div>│   ├── services/          <span class="dim"># DeepBook · ponte LLM · TG</span></div>
 <div>│   ├── agent/             <span class="dim"># regime · risco · reports</span></div>
@@ -534,7 +535,7 @@
       <ul class="news-list">
         <li><a class="news-item" href="/blog/inside-the-kit-readme.pt.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>Dentro do kit — trechos do README de verdade</strong><br>Trechos do README incluído no repositório privado — problemas resolvidos, arquitetura e estrutura.</span></a></li>
         <li><a class="news-item" href="/blog/what-is-suikit-how-to-buy.pt.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>What is SuiKit — and how to buy it</strong><br>Um kit de desenvolvimento com código-fonte para DeepBook V3 na Sui — o que você recebe, o que não é, e o fluxo de compra passo a passo.</span></a></li>
-        <li><a class="news-item" href="/blog/deepbook-moveabort-paywithdeep.pt.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>MoveAbort código 3 — a falha silenciosa de pay_with_deep</strong><br>A falha silenciosa mais comum do DeepBook V3 é saldo de DEEP para taxas — como detectar e o fallback que resolve.</span></a></li>
+        <li><a class="news-item" href="/blog/deepbook-moveabort-paywithdeep.pt.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>MoveAbort código 3 — a falha silenciosa de pay_with_deep</strong><br>A falha silenciosa mais comum do DeepBook V3 é saldo de DEEP para taxas — como detectar e o padrão seguro que resolve.</span></a></li>
         <li><a class="news-item" href="/blog/sui-jsonrpc-graphql-migration.pt.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>Sui deprecated public JSON-RPC — migrating payment verification to GraphQL</strong><br>O bot de fulfillment começou a retornar “Method not found” da noite para o dia — a migração exata que resolveu.</span></a></li>
       </ul>
       <a class="news-all" href="/blog/index.pt.html">Todos os posts →</a>

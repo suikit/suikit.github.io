@@ -180,24 +180,24 @@
       <div class="body">
         <div class="cards">
           <div class="dcard nav-card">
-            <span class="lbl">NET ASSET VALUE</span>
-            <span class="val">$987.96</span>
-            <div class="chips"><span class="chip up">+$4.94 today</span><span class="chip dn">−$39.85 vs start</span></div>
+            <span class="lbl">ENGINE</span>
+            <span class="val">HOLD</span>
+            <div class="chips"><span class="chip up">VOLATILITY_HARVEST</span><span class="chip dim">conf 72</span></div>
           </div>
           <div class="dcard">
-            <span class="lbl">SUI</span>
-            <span class="v2">$0.6713</span>
-            <span class="src">binance</span>
+            <span class="lbl">BALANCES</span>
+            <span class="v2">OK</span>
+            <span class="src">free·locked·settled</span>
           </div>
           <div class="dcard">
-            <span class="lbl">USDC</span>
-            <span class="v2">35.4%</span>
-            <span class="src">idle alloc</span>
+            <span class="lbl">ABORT 3</span>
+            <span class="v2">0</span>
+            <span class="src">fee buffered</span>
           </div>
           <div class="dcard">
-            <span class="lbl">VERDICT</span>
-            <span class="v2 hold">HOLD</span>
-            <span class="src">conf 72</span>
+            <span class="lbl">TRANSPORT</span>
+            <span class="v2">gRPC</span>
+            <span class="src">mainnet</span>
           </div>
         </div>
         <div class="chart">
@@ -294,9 +294,10 @@
       <div class="row">
         <div class="n">02</div>
         <h3>MoveAbort code&nbsp;3 workaround</h3>
-        <p>Automatically detect insufficient or locked DEEP fee balance and flip
-        <code>pay_with_deep=false</code> — the single most common silent failure
-        when placing DeepBook V3 orders.</p>
+        <p>Fees are always paid in the order's own proceeds
+        (<code>pay_with_deep=false</code>), and a configurable DEEP buffer is
+        preserved during cleanup — so an empty or locked DEEP balance can never
+        silently abort placement.</p>
       </div>
       <div class="row">
         <div class="n">03</div>
@@ -378,7 +379,7 @@
         <div class="bar"><i></i><i></i><i></i></div>
 <div><span class="dim">$</span> tree -L 2</div>
 <div><span class="ok">Sui_kit/</span></div>
-<div>├── bot_deepbook.mjs        <span class="ok"># engine · 2.8k LOC</span></div>
+<div>├── bot_deepbook.mjs        <span class="ok"># core execution engine</span></div>
 <div>├── src/</div>
 <div>│   ├── services/          <span class="dim"># DeepBook · LLM bridge · TG</span></div>
 <div>│   ├── agent/             <span class="dim"># regime · risk · reports</span></div>
@@ -531,7 +532,7 @@
     <h2>Engineering notes.</h2>
       <ul class="news-list">
                 <li><a class="news-item" href="/blog/inside-the-kit-readme.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>Inside the kit — excerpts from the actual README</strong><br>Verbatim excerpts from the README that ships in the private repo — the problems solved, architecture, and directory layout.</span></a></li>
-        <li><a class="news-item" href="/blog/deepbook-moveabort-paywithdeep.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>MoveAbort code 3 — the silent pay_with_deep failure every bot hits</strong><br>The most common silent order failure on DeepBook V3 is a DEEP fee balance problem — how to detect it and the automatic fallback that fixes it.</span></a></li>
+        <li><a class="news-item" href="/blog/deepbook-moveabort-paywithdeep.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>MoveAbort code 3 — the silent pay_with_deep failure every bot hits</strong><br>The most common silent order failure on DeepBook V3 is a DEEP fee balance problem — how to detect it and the safe fee default that fixes it.</span></a></li>
         <li><a class="news-item" href="/blog/sui-jsonrpc-graphql-migration.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>Sui deprecated public JSON-RPC — migrating payment verification to GraphQL</strong><br>The fulfillment bot started returning “Method not found” overnight — here is the exact migration that fixed it.</span></a></li>
       </ul>
       <a class="news-all" href="/blog/">All posts →</a>

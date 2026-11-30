@@ -572,6 +572,7 @@ a.news-item:hover .news-body strong{color:var(--blue)}
 .dash .chip{font-size:9px;padding:2px 7px;border-radius:10px}
 .dash .chip.up{color:#6ee7a8;background:rgba(110,231,168,.12)}
 .dash .chip.dn{color:#ff8f9e;background:rgba(255,143,158,.12)}
+.dash .chip.dim{color:#8a94c4;background:rgba(140,150,190,.12)}
 .dash .pf{margin-top:14px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
 .dash .pfrow{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;font-size:10px;padding:3px 0;color:#aab3dd}
 .dash .pfrow.head{color:#5a648f;font-size:8px;letter-spacing:.14em;padding-bottom:5px}

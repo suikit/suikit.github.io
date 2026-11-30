@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DeepBook V3 MoveAbort code 3 — the silent pay_with_deep failure every bot hits | SuiKit Blog</title>
-<meta name="description" content="Your limit order aborts with MoveAbort code 3 and no useful message. It is almost always an insufficient or locked DEEP fee balance — here is how to detect it and the pay_with_deep=false fallback that fixed our bot.">
+<meta name="description" content="Your limit order aborts with MoveAbort code 3 and no useful message. It is almost always an insufficient or locked DEEP fee balance — here is how to detect it and the pay_with_deep=false default that fixed our bot.">
 <link rel="canonical" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html">
 <link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html">
 <link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.pt.html">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/style.css?v=20261129">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DeepBook V3 MoveAbort code 3 — the silent pay_with_deep failure every bot hits">
-<meta property="og:description" content="Your limit order aborts with MoveAbort code 3 and no useful message. It is almost always an insufficient or locked DEEP fee balance — here is how to detect it and the pay_with_deep=false fallback that fixed our bot.">
+<meta property="og:description" content="Your limit order aborts with MoveAbort code 3 and no useful message. It is almost always an insufficient or locked DEEP fee balance — here is how to detect it and the pay_with_deep=false default that fixed our bot.">
 <meta property="og:url" content="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html">
 <meta property="og:image" content="https://suikit.dev/blog/img/og-deepbook-moveabort-paywithdeep.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "DeepBook V3 MoveAbort code 3 — the silent pay_with_deep failure every bot hits",
-  "description": "Your limit order aborts with MoveAbort code 3 and no useful message. It is almost always an insufficient or locked DEEP fee balance — here is how to detect it and the pay_with_deep=false fallback that fixed our bot.",
+  "description": "Your limit order aborts with MoveAbort code 3 and no useful message. It is almost always an insufficient or locked DEEP fee balance — here is how to detect it and the pay_with_deep=false default that fixed our bot.",
   "datePublished": "2026-11-23",
   "inLanguage": "en",
   "image": "https://suikit.dev/og.png",
@@ -101,45 +101,48 @@
 
   <h2>Detect it before the abort</h2>
 
-  <p>The fix we ship is a preflight check plus an automatic fallback:</p>
+  <p>The fix we ship sidesteps the flag entirely — fees are always paid in
+  the order's own proceeds, and the DEEP reserve is protected during cleanup:</p>
 
-  <pre><code>// before building the order tx
-const deep = await manager.balances(DEEP_TYPE);           // { free, locked }
-const feeEstimate = estDeepFee(order);                    // from pool fee params
-const payWithDeep = deep.free &gt; feeEstimate * SAFETY;    // e.g. 3x buffer
+  <pre><code>// every place_limit_order in the atomic PTB
+tx.pure.bool(false), // pay_with_deep=false: avoids code=3 on insufficient DEEP
 
-if (!payWithDeep) {
-  // pay fees in the pool coin instead — order still goes through
-}</code></pre>
+// and during satellite-pool cleanup, the fee reserve stays untouchable:
+if (sym === 'DEEP') freeBase = Math.max(0, freeBase - deepFeeBuffer);</code></pre>
 
-  <p>Flip <code>pay_with_deep = false</code> and the same order succeeds, with the
-  fee charged against the order's own proceeds (quote/base coin of the pool). The
-  fee is slightly different in asset terms, but the order exists — which beats a
-  clean abort every time.</p>
+  <p>With <code>pay_with_deep = false</code> the fee is charged against the
+  order's own proceeds (the pool's quote/base coin). The fee is slightly
+  different in asset terms, but the order exists — which beats a clean abort
+  every time. A configurable <code>deepFeeBufferTokens</code> buffer (200 DEEP)
+  is subtracted from the free balance during satellite-pool unwinds, so the
+  reserve can't be swept even if you later flip the flag back on.</p>
 
   <h2>Operational rules we landed on</h2>
 
   <ul>
-    <li><strong>Keep a DEEP buffer.</strong> Hold ~3× the expected open-order fee
-    load in the manager so <code>pay_with_deep=true</code> stays viable (DEEP fees
-    can be cheaper depending on the pool).</li>
-    <li><strong>Never hard-code the flag.</strong> Evaluate it per order against the
-    <em>free</em> balance, not the total.</li>
-    <li><strong>Log which path was taken.</strong> "placed @ X (deep)" vs
-    "(pool-coin)" makes later PnL/fee accounting much easier.</li>
-    <li><strong>Watch locked, not just free.</strong> If aborts start after weeks of
-    uptime, check <em>locked</em> DEEP first — accumulated open orders are the
-    usual suspect.</li>
+    <li><strong>Default to the safe flag.</strong> Paying fees in the order's
+    own proceeds makes code 3 structurally impossible — an empty or fully-locked
+    DEEP balance can no longer stall placement.</li>
+    <li><strong>Protect the fee reserve in cleanup.</strong>
+    <code>deepFeeBufferTokens</code> is subtracted from the free balance during
+    satellite-pool unwinds so the buffer can never be swept into an order.</li>
+    <li><strong>Watch locked, not just free.</strong> If aborts start after
+    weeks of uptime on <code>pay_with_deep=true</code>, check <em>locked</em>
+    DEEP first — accumulated open orders are the usual suspect.</li>
+    <li><strong>If you want DEEP fees, gate it per order.</strong> Compare
+    <em>free</em> DEEP to the fee estimate before each placement and only then
+    use <code>pay_with_deep=true</code> — never trust the total balance.</li>
   </ul>
 
   <h2>Result</h2>
 
-  <p>One preflight check turned the most common silent failure into a non-event:
-  the bot detects the shortfall, flips the fee asset, and the order still lands.
-  If your DeepBook bot aborts with code 3, check the manager's <em>free</em> DEEP
-  before you check anything else.</p>
+  <p>Choosing the safe default turned the most common silent failure into a
+  non-event: no detection logic to get wrong, no flag to flip — the fee comes
+  out of the order's own proceeds and the order still lands. If your DeepBook
+  bot aborts with code 3, check the manager's <em>free</em> DEEP before you
+  check anything else.</p>
 
-  <p class="post-outro">SuiKit is a DeepBook V3 bot source kit — the preflight check and the automatic <code>pay_with_deep</code> fallback described here ship in the box. <a href="/">See the kit →</a></p>
+  <p class="post-outro">SuiKit is a DeepBook V3 bot source kit — the safe fee default and the DEEP-buffer-protected cleanup described here ship in the box. <a href="/">See the kit →</a></p>
   <p><a href="/blog/">← Back to all posts</a></p>
   <p class="share">Share: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fdeepbook-moveabort-paywithdeep.html&text=DeepBook+V3+MoveAbort+code+3+%E2%80%94+the+silent+pay_with_deep+failure+every+bot+hits" target="_blank" rel="noopener">X</a></p>
   <div class="related">
