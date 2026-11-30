@@ -1,4 +1,4 @@
-import { initCheckout } from './pay.js?v=20261129';
+import { initCheckout } from './pay.js?v=20261130';
 
 initCheckout();
 
