@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepBook V3 BalanceManager — criar, depositar, prova, sacar: o ciclo de vida que todo bot precisa | SuiKit Blog</title>
+<meta name="description" content="No DeepBook V3 seus fundos de trading nunca ficam na carteira — vivem num objeto BalanceManager criado on-chain. O ciclo completo: create_bm → deposit → generate_trade_proof → colocar ordens → withdraw, mais a regra de prova-por-transação que derruba todo primeiro bot.">
+<link rel="canonical" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/css/style.css?v=20261130">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+
+<meta property="og:title" content="DeepBook V3 BalanceManager — criar, depositar, prova, sacar: o ciclo de vida que todo bot precisa">
+<meta property="og:description" content="No DeepBook V3 seus fundos de trading nunca ficam na carteira — vivem num objeto BalanceManager criado on-chain. O ciclo completo: create_bm → deposit → generate_trade_proof → colocar ordens → withdraw, mais a regra de prova-por-transação que derruba todo primeiro bot.">
+<meta property="og:url" content="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html">
+<meta property="og:image" content="https://suikit.dev/blog/img/og-deepbook-balancemanager-lifecycle.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DeepBook V3 BalanceManager — criar, depositar, prova, sacar: o ciclo de vida que todo bot precisa",
+  "description": "No DeepBook V3 seus fundos de trading nunca ficam na carteira — vivem num objeto BalanceManager criado on-chain. O ciclo completo: create_bm → deposit → generate_trade_proof → colocar ordens → withdraw, mais a regra de prova-por-transação que derruba todo primeiro bot.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-05",
+  "inLanguage": "pt-BR",
+  "image": "https://suikit.dev/blog/img/og-deepbook-balancemanager-lifecycle.png",
+  "mainEntityOfPage": "https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html",
+  "author": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "SuiKit Blog",
+    "url": "https://suikit.dev/blog/"
+  }
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/index.pt.html"}, {"@type": "ListItem", "position": 3, "name": "DeepBook V3 BalanceManager — criar, depositar, prova, sacar: o ciclo de vida que todo bot precisa", "item": "https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html"}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/index.pt.html">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/index.pt.html#what">O Kit</a>
+      <a href="/index.pt.html#inside">Conteúdo</a>
+      <a href="/index.pt.html#faq">FAQ</a>
+      <a href="/blog/index.pt.html">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/blog/deepbook-balancemanager-lifecycle.html">EN</option><option value="/blog/deepbook-balancemanager-lifecycle.pt.html" selected>PT</option><option value="/blog/deepbook-balancemanager-lifecycle.ko.html">KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>Conectar Carteira e Pagar<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+
+<article class="post container">
+  <p class="post-meta"><time datetime="2026-12-03">Dez 2026</time> · Engenharia · 6 min de leitura</p>
+  <h1>DeepBook V3 BalanceManager — criar, depositar, prova, sacar: o ciclo de vida que todo bot precisa</h1>
+
+  <p>O DeepBook V2 rastreava posse de ordens com capability objects. O V3
+  substituiu isso pelo <strong>BalanceManager</strong> — um objeto on-chain
+  que detém os saldos por trás das suas ordens. Nada chega ao livro que o
+  manager não cubra, e nada volta à carteira até você sacar
+  explicitamente.</p>
+
+  <h2>O ciclo de vida</h2>
+
+  <p>Todo bot acaba implementando os mesmos cinco estágios:</p>
+
+  <ul>
+    <li><strong>create_bm</strong> — crie o objeto manager on-chain, guarde o
+    object id. Um manager por instância de estratégia mantém a contabilidade
+    limpa.</li>
+    <li><strong>deposit</strong> — mova moedas com
+    <code>deposit_into_manager</code>, por tipo de moeda. Um manager vazio não
+    garante ordem nenhuma.</li>
+    <li><strong>proof</strong> — antes de qualquer chamada que toque o
+    manager, gere uma trade proof dentro da mesma transação.</li>
+    <li><strong>trade</strong> — chamadas de ordem levam o objeto manager mais
+    a prova: place, cancel, settle, withdraw.</li>
+    <li><strong>withdraw</strong> — <code>withdraw_from_manager</code> devolve
+    saldo livre à carteira; produto de fills precisa de
+    <code>withdraw_settled_amounts</code> antes.</li>
+  </ul>
+
+  <pre><code>// esqueleto — ajuste nomes à sua versão do SDK
+const tx = new Transaction();
+const bm = tx.moveCall({
+  target: `${PKG}::balance_manager::new` });
+tx.moveCall({
+  target: `${PKG}::balance_manager::deposit`,
+  arguments: [bm, suiCoin],
+  typeArguments: ['0x2::sui::SUI'] });
+const proof = tx.moveCall({
+  target: `${PKG}::balance_manager::generate_proof_as_trader`,
+  arguments: [bm] });
+// depois: place_limit_order(pool, bm, proof, ...) no mesmo PTB</code></pre>
+
+  <h2>Regras que mordem</h2>
+
+  <ul>
+    <li><strong>Provas são por-transação.</strong> A trade proof é produzida
+    dentro de um PTB e consumida por ele — não dá para cacheá-la entre
+    transações. Gere-a no topo de cada bloco e deixe todo moveCall consumi-la
+    (veja o <a href="/blog/sui-ptb-atomic-orders.pt.html">padrão PTB
+    atômico</a>).</li>
+    <li><strong>Deposite antes da prova.</strong> Manager sem saldo não garante
+    ordens — deposite no mesmo bloco ou num anterior, mantendo a ordem
+    certa.</li>
+    <li><strong>O manager é compartilhado.</strong> Trate-o como shared
+    object: fixe a versão ao montar o bloco e espere retries de contenção sob
+    carga.</li>
+    <li><strong>Três estados, não um.</strong> Tudo que o manager detém está
+    livre, bloqueado ou liquidado — as pegadinhas estão no
+    <a href="/blog/deepbook-balancemanager-locked-balances.pt.html">artigo
+    dedicado</a>.</li>
+    <li><strong>Verifique antes de operar.</strong>
+    <code>node inspect.mjs &lt;manager-id&gt;</code> despeja os três estados em
+    modo somente-leitura — nosso
+    <a href="/blog/deepbook-inspector-oss.pt.html">inspetor open-source</a>
+    faz exatamente isso.</li>
+  </ul>
+
+  <h2>Regras operacionais</h2>
+
+  <ul>
+    <li><strong>Um manager por instância de estratégia.</strong> Contabilidade,
+    forense de saldo bloqueado e limpeza ficam delimitadas.</li>
+    <li><strong>Gas na carteira, não no manager.</strong> Saldos do manager
+    garantem ordens; SUI de gas fica fora.</li>
+    <li><strong>Varra o settled dentro do PTB de rebalanceamento</strong> —
+    nunca como job separado que pode ser pulado.</li>
+  </ul>
+
+  <h2>Resultado</h2>
+
+  <p>Com o ciclo fixo em cinco estágios — create, deposit, proof, trade,
+  sweep+withdraw — a classe de bugs "saldo sumiu" se reduz ao modelo de três
+  estados, e a regra de prova-por-tx deixa de ser surpresa.</p>
+  <p class="post-outro">O SuiKit é um source kit de bot para DeepBook V3 — os padrões descritos aqui já vêm na caixa. <a href="/">Ver o kit →</a></p>
+  <p><a href="/blog/index.pt.html">← Voltar aos posts</a></p>
+  <p class="share">Compartilhar: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fdeepbook-balancemanager-lifecycle.pt.html&text=DeepBook+V3+BalanceManager+%E2%80%94+criar,+depositar,+prova,+sacar:+o+ciclo+de+vida+que+todo+bot+precisa" target="_blank" rel="noopener">X</a></p>
+  <div class="related">
+    <h4>Mais do blog</h4>
+    <a href="/blog/inside-the-kit-readme.pt.html">Dentro do kit — trechos do README de verdade</a>
+    <a href="/blog/deepbook-balancemanager-locked-balances.pt.html">BalanceManager — livre vs bloqueado vs liquidado</a>
+    <a href="/blog/deepbook-moveabort-paywithdeep.pt.html">MoveAbort code 3 — a falha silenciosa do pay_with_deep</a>
+    <a href="/blog/what-is-suikit-how-to-buy.pt.html">O que é o SuiKit — e como comprar</a>
+  </div>
+</article>
+</article>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/index.pt.html#what">O Kit</a>
+        <a href="/index.pt.html#inside">Conteúdo</a>
+        <a href="/index.pt.html#get">Obter acesso</a>
+        <a href="/blog/index.pt.html">Blog</a>
+      </div>
+      <div>
+        <h4>Protocolo</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>Rede</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.pt.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/legal.pt.html">Termos &amp; Privacidade</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pagar com carteira Sui">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · acesso ao repo privado</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">Escolha uma carteira Sui para continuar.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">Pagando como <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">Você assinará uma transação: <strong>$100 USDC → vendedor</strong>.
+      O gas em SUI é pago pela sua carteira, como sempre.</p>
+      <button class="btn btn-ink" id="pay-btn">Pagar $100 USDC</button>
+      <p class="sec-note">🔒 A assinatura cobre apenas esta transferência de USDC.<br>Nunca compartilhe sua seed phrase — nós nunca pedimos.</p>
+      <button class="link-btn" id="pay-back">← escolher outra carteira</button>
+      <p class="muted small">Já pagou de outra carteira? Envie o digest ao
+      <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a> — não pague de novo.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>Pagamento enviado.</strong></p>
+      <p class="muted small">Digest da transação:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">copiar</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">ver no suiscan ↗</a>
+      </div>
+      <div class="done-note">
+        <p>Para concluir o acesso, abra nosso bot no Telegram — seu digest já vai
+        anexado. Ele verifica o pagamento e pergunta seu <strong>usuário do
+        GitHub</strong> (e opcionalmente seu <strong>e-mail</strong> para convites
+        prioritários). O convite costuma chegar em menos de um minuto.
+        Se algo der errado, fale com o bot — uma pessoa lê as mensagens.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Abrir bot no Telegram →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>Algo deu errado</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">tentar novamente</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">Conectada: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">desconectar</button>
+    </div>
+    <p class="pay-foot">Os pagamentos são liquidados on-chain para o endereço do vendedor. Sem custódia, sem dados de cartão.
+    Só solicitamos a assinatura da transferência de USDC — nunca pediremos
+    sua seed phrase ou chave privada.</p>
+  </div>
+</div>
+
+
+<script type="module" src="/js/main.js?v=20261130"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

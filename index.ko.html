@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SuiKit — Sui 자동 매매, 튜닝 수개월 생략 · $100 USDC</title>
 <meta name="description" content="DeepBook V3(Sui)용 프로덕션급 봇 개발 키트. 실행 인프라, 결정론적 퀀트 레이어, 운영 툴링 — 소스로 판매, 시그널이 아닙니다.">
@@ -9,7 +10,12 @@
 <meta property="og:title" content="SuiKit — Sui 자동 매매, 튜닝 수개월 생략">
 <meta property="og:description" content="DeepBook V3 실행 인프라 + 퀀트 의사결정 레이어 + 운영 툴링. $100 USDC · 소스 액세스.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+
 <link rel="canonical" href="https://suikit.dev/index.ko.html">
+<link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
 <meta property="og:url" content="https://suikit.dev/index.ko.html">
 <meta property="og:image" content="https://suikit.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -30,6 +36,13 @@
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://suikit.dev/#org",
+      "name": "SuiKit",
+      "url": "https://suikit.dev/",
+      "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
+    },
     {
       "@type": "WebSite",
       "@id": "https://suikit.dev/#website",
@@ -488,11 +501,10 @@
     <div class="kicker">업데이트</div>
     <h2>엔지니어링 노트.</h2>
       <ul class="news-list">
-        <li><a class="news-item" href="/blog/inside-the-kit-readme.ko.html"><span class="news-date">2026.11</span><span class="news-body"><strong>키트 내부 — 실제 README 발췌</strong><br>비공개 리포지토리에 포함된 README 발췌 — 해결된 문제, 아키텍처, 디렉터리 구조.</span></a></li>
-        <li><a class="news-item" href="/blog/what-is-suikit-how-to-buy.ko.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>What is SuiKit — and how to buy it</strong><br>Sui의 DeepBook V3용 소스 공개 개발 키트 — 무엇을 받는지, 무엇이 아닌지, 구매 절차까지 단계별로 설명합니다.</span></a></li>
-        <li><a class="news-item" href="/blog/deepbook-moveabort-paywithdeep.ko.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>MoveAbort code 3 — 모든 봇이 겪는 pay_with_deep의 조용한 실패</strong><br>DeepBook V3에서 가장 흔한 조용한 주문 실패는 DEEP 수수료 잔액 문제 — 감지 방법과 자동 폴백을 정리했습니다.</span></a></li>
-        <li><a class="news-item" href="/blog/sui-jsonrpc-graphql-migration.ko.html"><span class="news-date">Nov 2026</span><span class="news-body"><strong>Sui deprecated public JSON-RPC — migrating payment verification to GraphQL</strong><br>풀필먼트 봇이 하룻밤 사이에 “Method not found”를 반환하기 시작했습니다 — 이를 해결한 실제 마이그레이션.</span></a></li>
-      </ul>
+        <li><a class="news-item" href="/blog/deepbook-inspector-oss.ko.html"><span class="news-date">Dec 2026</span><span class="news-body"><strong>deepbook-inspector — 오픈소스 BalanceManager 점검기</strong><br>무료 MIT 읽기 전용 CLI: BalanceManager의 3가지 잔액 상태, 오픈 주문, MoveAbort code 3을 예측하는 DEEP 점검을 출력.</span></a></li>
+        <li><a class="news-item" href="/blog/deepbook-balancemanager-lifecycle.ko.html"><span class="news-date">Dec 2026</span><span class="news-body"><strong>BalanceManager — 모든 봇이 필요한 라이프사이클</strong><br>생성 → 입금 → trade proof → 주문 → 출금, 그리고 첫 봇마다 걸리는 트랜잭션당 증명 규칙.</span></a></li>
+        <li><a class="news-item" href="/blog/sui-ptb-atomic-orders.ko.html"><span class="news-date">Dec 2026</span><span class="news-body"><strong>Atomic cancel+place — 빈틈을 없애는 PTB 패턴</strong><br>분리된 트랜잭션은 옛 호가와 새 호가 사이에 빈틈을 남깁니다. PTB 하나가 리밸런스를 전부 아니면 전무로 만듭니다.</span></a></li>
+      
       <a class="news-all" href="/blog/index.ko.html">모든 글 →</a>
   </div>
 </section>

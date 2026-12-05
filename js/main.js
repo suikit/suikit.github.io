@@ -1,6 +1,8 @@
 import { initCheckout } from './pay.js?v=20261130';
+import { initWebMCP } from './webmcp.js?v=20261130';
 
 initCheckout();
+initWebMCP();
 
 // subtle parallax on the section watermark marks
 const plx = [...document.querySelectorAll('[data-plx]')];

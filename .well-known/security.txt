@@ -1,0 +1,4 @@
+Contact: https://suikit.dev/contact.html
+Contact: https://t.me/sui_kit_bot
+Preferred-Languages: en, ja, zh
+Canonical: https://suikit.dev/.well-known/security.txt

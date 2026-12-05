@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Sui descontinuou o JSON-RPC público — migrando a verificação de pagamento para GraphQL | SuiKit Blog</title>
 <meta name="description" content="O JSON-RPC público dos fullnodes da Sui foi descontinuado. A migração exata para GraphQL que manteve a verificação de pagamento USDC on-chain funcionando — queries, armadilhas e código.">
@@ -15,6 +17,10 @@
 <link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
 <link rel="stylesheet" href="/css/style.css?v=20261130">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+
 <meta property="og:title" content="A Sui descontinuou o JSON-RPC público — migrando a verificação de pagamento para GraphQL">
 <meta property="og:description" content="O JSON-RPC público dos fullnodes da Sui foi descontinuado. A migração exata para GraphQL que manteve a verificação de pagamento USDC on-chain funcionando.">
 <meta property="og:url" content="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.pt.html">
@@ -27,18 +33,21 @@
   "headline": "A Sui descontinuou o JSON-RPC público — migrando a verificação de pagamento para GraphQL",
   "description": "O JSON-RPC público dos fullnodes da Sui foi descontinuado. A migração exata para GraphQL que manteve a verificação de pagamento USDC on-chain funcionando.",
   "datePublished": "2026-11-23",
+  "dateModified": "2026-12-05",
   "inLanguage": "pt-BR",
   "image": "https://suikit.dev/og.png",
   "mainEntityOfPage": "https://suikit.dev/blog/sui-jsonrpc-graphql-migration.pt.html",
   "author": {
     "@type": "Organization",
     "name": "SuiKit",
-    "url": "https://suikit.dev/"
+    "url": "https://suikit.dev/",
+    "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
   },
   "publisher": {
     "@type": "Organization",
     "name": "SuiKit",
-    "url": "https://suikit.dev/"
+    "url": "https://suikit.dev/",
+    "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
   },
   "isPartOf": {
     "@type": "Blog",
@@ -47,6 +56,7 @@
   }
 }
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/index.pt.html"}, {"@type": "ListItem", "position": 3, "name": "A Sui descontinuou o JSON-RPC público — migrando a verificação de pagamento para GraphQL", "item": "https://suikit.dev/blog/sui-jsonrpc-graphql-migration.pt.html"}]}</script>
 </head>
 <body>
 
@@ -170,6 +180,8 @@
   <p class="share">Compartilhar: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fsui-jsonrpc-graphql-migration.pt.html&text=A+Sui+descontinuou+o+JSON-RPC+p%C3%BAblico+%E2%80%94+migrando+a+verifica%C3%A7%C3%A3o+de+pagamento+para+GraphQL" target="_blank" rel="noopener">X</a></p>
   <div class="related">
     <h4>Mais do blog</h4>
+    <a href="/blog/deepbook-inspector-oss.pt.html">deepbook-inspector — nosso sanity checker de BalanceManager em código aberto</a>
+    <a href="/blog/sui-ptb-atomic-orders.pt.html">Cancel+place atômico — o padrão PTB que mata a janela</a>
     <a href="/blog/inside-the-kit-readme.pt.html">Dentro do kit — trechos do README de verdade</a>
     <a href="/blog/deepbook-balancemanager-locked-balances.pt.html">DeepBook V3 BalanceManager — livre vs bloqueado vs liquidado</a>
     <a href="/blog/deepbook-moveabort-paywithdeep.pt.html">DeepBook V3 MoveAbort código 3 — a falha de pay_with_deep</a>

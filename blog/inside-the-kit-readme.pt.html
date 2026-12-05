@@ -2,6 +2,8 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dentro do kit — trechos do README de verdade | Blog SuiKit</title>
 <meta name="description" content="Os compradores recebem o repositório privado completo — então, em vez de descrevê-lo, aqui estão trechos do README.md incluído: os problemas resolvidos, arquitetura, estrutura de diretórios e comandos de verificação.">
@@ -15,6 +17,10 @@
 <link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
 <link rel="stylesheet" href="/css/style.css?v=20261130">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+
 <meta property="og:title" content="DeepBook V3 BalanceManager — free vs locked vs settled, and where your balance actually is">
 <meta property="og:description" content="Your wallet shows the funds, but your bot aborts with insufficient balance — or fills never come back. On DeepBook V3 your balance lives in a BalanceManager with three states. How free, locked, and settled actually work, and the settled-sweep pattern that keeps funds moving.">
 <meta property="og:url" content="https://suikit.dev/blog/inside-the-kit-readme.pt.html">
@@ -27,18 +33,21 @@
   "headline": "Dentro do kit — trechos do README de verdade",
   "description": "Trechos do README.md que acompanha o repositório privado: problemas resolvidos, arquitetura, estrutura e verificação.",
   "datePublished": "2026-11-29",
+  "dateModified": "2026-12-05",
   "inLanguage": "pt-BR",
   "image": "https://suikit.dev/og.png",
   "mainEntityOfPage": "https://suikit.dev/blog/inside-the-kit-readme.pt.html",
   "author": {
     "@type": "Organization",
     "name": "SuiKit",
-    "url": "https://suikit.dev/"
+    "url": "https://suikit.dev/",
+    "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
   },
   "publisher": {
     "@type": "Organization",
     "name": "SuiKit",
-    "url": "https://suikit.dev/"
+    "url": "https://suikit.dev/",
+    "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
   },
   "isPartOf": {
     "@type": "Blog",
@@ -47,6 +56,7 @@
   }
 }
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/index.pt.html"}, {"@type": "ListItem", "position": 3, "name": "Dentro do kit — trechos do README de verdade | Blog SuiKit", "item": "https://suikit.dev/blog/inside-the-kit-readme.pt.html"}]}</script>
 </head>
 <body>
 
@@ -185,6 +195,8 @@ node scripts/check_balance_manager.mjs    # dump BalanceManager structure</pre>
   <p class="share">Compartilhar: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Finside-the-kit-readme.pt.html&text=Dentro+do+kit+%E2%80%94+trechos+do+README+de+verdade" target="_blank" rel="noopener">X</a></p>
   <div class="related">
     <h4>Mais do blog</h4>
+    <a href="/blog/deepbook-inspector-oss.pt.html">deepbook-inspector — nosso sanity checker de BalanceManager em código aberto</a>
+    <a href="/blog/sui-ptb-atomic-orders.pt.html">Cancel+place atômico — o padrão PTB que mata a janela</a>
     <a href="/blog/what-is-suikit-how-to-buy.pt.html">O que é o SuiKit — e como comprar</a>
     <a href="/blog/deepbook-balancemanager-locked-balances.pt.html">DeepBook V3 BalanceManager — livre vs bloqueado vs liquidado</a>
     <a href="/blog/deepbook-moveabort-paywithdeep.pt.html">DeepBook V3 MoveAbort código 3 — a falha silenciosa de pay_with_deep</a>

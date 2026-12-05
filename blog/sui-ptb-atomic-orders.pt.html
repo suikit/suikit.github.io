@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancel+place atômico — por que suas quotes são exploradas entre transações | SuiKit Blog</title>
+<meta name="description" content="Seu bot cancela o grid numa transação e coloca o novo na seguinte — no meio, as quotes antigas já sumiram e as novas ainda não existem. Os Programmable Transaction Blocks do Sui tornam o rebalanceamento uma unidade atômica: uma prova, uma assinatura, tudo ou nada.">
+<link rel="canonical" href="https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/css/style.css?v=20261130">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+
+<meta property="og:title" content="Cancel+place atômico — por que suas quotes são exploradas entre transações">
+<meta property="og:description" content="Seu bot cancela o grid numa transação e coloca o novo na seguinte — no meio, as quotes antigas já sumiram e as novas ainda não existem. Os Programmable Transaction Blocks do Sui tornam o rebalanceamento uma unidade atômica: uma prova, uma assinatura, tudo ou nada.">
+<meta property="og:url" content="https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html">
+<meta property="og:image" content="https://suikit.dev/blog/img/og-sui-ptb-atomic-orders.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cancel+place atômico — por que suas quotes são exploradas entre transações",
+  "description": "Seu bot cancela o grid numa transação e coloca o novo na seguinte — no meio, as quotes antigas já sumiram e as novas ainda não existem. Os Programmable Transaction Blocks do Sui tornam o rebalanceamento uma unidade atômica: uma prova, uma assinatura, tudo ou nada.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-05",
+  "inLanguage": "pt-BR",
+  "image": "https://suikit.dev/blog/img/og-sui-ptb-atomic-orders.png",
+  "mainEntityOfPage": "https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html",
+  "author": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "SuiKit Blog",
+    "url": "https://suikit.dev/blog/"
+  }
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/index.pt.html"}, {"@type": "ListItem", "position": 3, "name": "Cancel+place atômico — por que suas quotes são exploradas entre transações", "item": "https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html"}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/index.pt.html">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/index.pt.html#what">O Kit</a>
+      <a href="/index.pt.html#inside">Conteúdo</a>
+      <a href="/index.pt.html#faq">FAQ</a>
+      <a href="/blog/index.pt.html">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/blog/sui-ptb-atomic-orders.html">EN</option><option value="/blog/sui-ptb-atomic-orders.pt.html" selected>PT</option><option value="/blog/sui-ptb-atomic-orders.ko.html">KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>Conectar Carteira e Pagar<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+
+<article class="post container">
+  <p class="post-meta"><time datetime="2026-12-02">Dez 2026</time> · Engenharia · 6 min de leitura</p>
+  <h1>Cancel+place atômico — por que suas quotes são exploradas entre transações</h1>
+
+  <p>O loop ingênuo de rebalanceamento: tx1 chama <code>cancel_all_orders</code>,
+  tx2 coloca o grid novo. Entre esses dois checkpoints, suas quotes antigas já
+  foram commitadas como removidas e as novas ainda não estão vivas. Duas coisas
+  dão errado nessa janela — e ambas doem.</p>
+
+  <p><strong>Primeiro, a saída silenciosa.</strong> Se a tx2 aborta (MoveAbort
+  code 3, versão de objeto compartilhado obsoleta, gas), os cancels da tx1 já
+  commitaram — seu bot fica com zero ordens vivas e pode não perceber por
+  minutos. <strong>Segundo, o gap é público.</strong> Quem observa o livro vê
+  suas quotes sumirem; um competidor reprecifica dentro do buraco onde seu
+  grid estava.</p>
+
+  <h2>O que um Programmable Transaction Block oferece</h2>
+
+  <p>No Sui, um PTB executa até 1.024 comandos num único checkpoint: cada
+  <code>moveCall</code> enxerga os resultados das chamadas anteriores, e ou o
+  bloco inteiro commita ou nada commita. Para um market maker, a unidade de
+  trabalho deixa de ser "a ordem" e vira "o rebalanceamento".</p>
+
+  <pre><code>// um PTB = um rebalanceamento atômico
+const tx = new Transaction();
+
+// uma trade proof, consumida por todas as chamadas abaixo
+const [managerObj, proof] = managerAndProof(tx, config);
+
+// limpeza de satélites: ordens velhas em pools não-core
+for (const pool of stalePools)
+  tx.moveCall({ target: `${PKG}::pool::cancel_all_orders`,
+    arguments: [tx.object(pool.id), managerObj, proof],
+    typeArguments: [pool.baseType, pool.quoteType] });
+
+// pool principal: cancela tudo e coloca o grid novo
+tx.moveCall({ target: `${PKG}::pool::cancel_all_orders`,
+  arguments: [tx.object(config.id), managerObj, proof],
+  typeArguments: [config.baseType, config.quoteType] });
+for (const order of allOrders)
+  tx.moveCall({ target: `${PKG}::pool::place_limit_order`,
+    arguments: [tx.object(config.id), managerObj, proof,
+                /* clientOrderId · expType · price · qty · side */],
+    typeArguments: [config.baseType, config.quoteType] });
+
+// recicla o produto dos fills na mesma transação
+tx.moveCall({ target: `${PKG}::pool::withdraw_settled_amounts`,
+  arguments: [tx.object(config.id), managerObj, proof],
+  typeArguments: [config.baseType, config.quoteType] });
+
+await client.signAndExecute({ transaction: tx });</code></pre>
+
+  <h2>Por que a atomicidade é o ponto central</h2>
+
+  <ul>
+    <li><strong>Sem janela.</strong> Cancel e place commitam no mesmo
+    checkpoint — ninguém opera no intervalo entre a morte das quotes antigas e
+    a chegada das novas.</li>
+    <li><strong>Rollback tudo-ou-nada.</strong> Se um place aborta —
+    <a href="/blog/deepbook-moveabort-paywithdeep.pt.html">MoveAbort code 3</a>,
+    preço obsoleto, DEEP travado — os cancels revertem junto. Você mantém as
+    quotes antigas em vez de ficar sem nada.</li>
+    <li><strong>Uma prova, uma assinatura.</strong> A trade proof é gerada uma
+    vez no topo do bloco e consumida por todas as chamadas — o mesmo vale para
+    a assinatura da carteira e o checkpoint de gas.</li>
+    <li><strong>Gas amortizado.</strong> Um grid de 40 ordens paga um
+    checkpoint, não quarenta.</li>
+  </ul>
+
+  <h2>Os limites que continuam valendo</h2>
+
+  <p>A atomicidade corrige a janela, não as entradas:</p>
+
+  <ul>
+    <li><strong>1.024 comandos por PTB.</strong> Grids muito grandes dividem-se
+    entre transações — divida por pool, nunca no meio do livro.</li>
+    <li><strong>Objetos compartilhados ainda contendem.</strong> O pool e o
+    manager são shared objects; sob contenção a transação tenta de novo — mas
+    nunca aplica pela metade.</li>
+    <li><strong>Revert ainda custa gas.</strong> Cheque a frescura do preço
+    <em>antes</em> de montar o bloco; revert atômico é mais barato que falha
+    em etapas, mas não é grátis.</li>
+  </ul>
+
+  <h2>Regras operacionais que adotamos</h2>
+
+  <ul>
+    <li><strong>Um PTB por pool por rodada.</strong> O pool é a unidade natural
+    — divida nele, não dentro do livro.</li>
+    <li><strong>Varra o settled no mesmo PTB.</strong> O produto dos fills
+    recicla enquanto você rebalanceia (veja o
+    <a href="/blog/deepbook-balancemanager-locked-balances.pt.html">modelo de
+    três estados</a>).</li>
+    <li><strong>Embuta a limpeza de satélites no bloco</strong> quando o grid
+    gira — ordens velhas em pools não-core morrem no mesmo checkpoint.</li>
+    <li><strong>Limite a contagem de comandos.</strong> Divida perto de ~200
+    comandos, bem antes do teto de 1.024; blocos menores também revertem mais
+    barato.</li>
+  </ul>
+
+  <h2>Resultado</h2>
+
+  <p>Depois de mover o rebalanceamento para um único PTB, as falhas "meu bot
+  não tem ordens" deixaram de existir como modo de falha: todo abort vira um
+  no-op em vez de uma posição perdida, e o gap entre quotes velhas e novas
+  simplesmente não existe mais on-chain.</p>
+  <p class="post-outro">O SuiKit é um source kit de bot para DeepBook V3 — os padrões descritos aqui já vêm na caixa. <a href="/">Ver o kit →</a></p>
+  <p><a href="/blog/index.pt.html">← Voltar aos posts</a></p>
+  <p class="share">Compartilhar: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fsui-ptb-atomic-orders.pt.html&text=Cancel+place+atômico+%E2%80%94+por+que+suas+quotes+são+exploradas+entre+transações" target="_blank" rel="noopener">X</a></p>
+  <div class="related">
+    <h4>Mais do blog</h4>
+    <a href="/blog/inside-the-kit-readme.pt.html">Dentro do kit — trechos do README de verdade</a>
+    <a href="/blog/deepbook-balancemanager-locked-balances.pt.html">BalanceManager — livre vs bloqueado vs liquidado</a>
+    <a href="/blog/deepbook-moveabort-paywithdeep.pt.html">MoveAbort code 3 — a falha silenciosa do pay_with_deep</a>
+    <a href="/blog/what-is-suikit-how-to-buy.pt.html">O que é o SuiKit — e como comprar</a>
+  </div>
+</article>
+</article>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/index.pt.html#what">O Kit</a>
+        <a href="/index.pt.html#inside">Conteúdo</a>
+        <a href="/index.pt.html#get">Obter acesso</a>
+        <a href="/blog/index.pt.html">Blog</a>
+      </div>
+      <div>
+        <h4>Protocolo</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>Rede</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.pt.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/legal.pt.html">Termos &amp; Privacidade</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pagar com carteira Sui">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · acesso ao repo privado</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">Escolha uma carteira Sui para continuar.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">Pagando como <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">Você assinará uma transação: <strong>$100 USDC → vendedor</strong>.
+      O gas em SUI é pago pela sua carteira, como sempre.</p>
+      <button class="btn btn-ink" id="pay-btn">Pagar $100 USDC</button>
+      <p class="sec-note">🔒 A assinatura cobre apenas esta transferência de USDC.<br>Nunca compartilhe sua seed phrase — nós nunca pedimos.</p>
+      <button class="link-btn" id="pay-back">← escolher outra carteira</button>
+      <p class="muted small">Já pagou de outra carteira? Envie o digest ao
+      <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a> — não pague de novo.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>Pagamento enviado.</strong></p>
+      <p class="muted small">Digest da transação:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">copiar</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">ver no suiscan ↗</a>
+      </div>
+      <div class="done-note">
+        <p>Para concluir o acesso, abra nosso bot no Telegram — seu digest já vai
+        anexado. Ele verifica o pagamento e pergunta seu <strong>usuário do
+        GitHub</strong> (e opcionalmente seu <strong>e-mail</strong> para convites
+        prioritários). O convite costuma chegar em menos de um minuto.
+        Se algo der errado, fale com o bot — uma pessoa lê as mensagens.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Abrir bot no Telegram →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>Algo deu errado</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">tentar novamente</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">Conectada: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">desconectar</button>
+    </div>
+    <p class="pay-foot">Os pagamentos são liquidados on-chain para o endereço do vendedor. Sem custódia, sem dados de cartão.
+    Só solicitamos a assinatura da transferência de USDC — nunca pediremos
+    sua seed phrase ou chave privada.</p>
+  </div>
+</div>
+
+
+<script type="module" src="/js/main.js?v=20261130"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

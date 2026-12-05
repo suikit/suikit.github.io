@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>deepbook-inspector — BalanceManager 점검기를 오픈소스로 공개했습니다 (MIT) | SuiKit Blog</title>
+<meta name="description" content="$100를 내기 전에 실제 코드를 보고 싶다는 요구가 계속 있었습니다. 합리적이죠 — 내부 점검 스크립트의 무료 버전을 공개 SDK만으로 재작성해 MIT로 공개했습니다: DeepBook V3 BalanceManager의 free/locked/settled 잔액, 오픈 주문, 그리고 MoveAbort code 3을 예측하는 DEEP 수수료 점검을 출력하는 읽기 전용 CLI입니다.">
+<link rel="canonical" href="https://suikit.dev/blog/deepbook-inspector-oss.ko.html">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-inspector-oss.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-inspector-oss.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-inspector-oss.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-inspector-oss.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/css/style.css?v=20261130">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+
+<meta property="og:title" content="deepbook-inspector — BalanceManager 점검기를 오픈소스로 공개했습니다 (MIT)">
+<meta property="og:description" content="$100를 내기 전에 실제 코드를 보고 싶다는 요구가 계속 있었습니다. 합리적이죠 — 내부 점검 스크립트의 무료 버전을 공개 SDK만으로 재작성해 MIT로 공개했습니다: DeepBook V3 BalanceManager의 free/locked/settled 잔액, 오픈 주문, 그리고 MoveAbort code 3을 예측하는 DEEP 수수료 점검을 출력하는 읽기 전용 CLI입니다.">
+<meta property="og:url" content="https://suikit.dev/blog/deepbook-inspector-oss.ko.html">
+<meta property="og:image" content="https://suikit.dev/blog/img/og-deepbook-inspector-oss.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "deepbook-inspector — BalanceManager 점검기를 오픈소스로 공개했습니다 (MIT)",
+  "description": "$100를 내기 전에 실제 코드를 보고 싶다는 요구가 계속 있었습니다. 합리적이죠 — 내부 점검 스크립트의 무료 버전을 공개 SDK만으로 재작성해 MIT로 공개했습니다: DeepBook V3 BalanceManager의 free/locked/settled 잔액, 오픈 주문, 그리고 MoveAbort code 3을 예측하는 DEEP 수수료 점검을 출력하는 읽기 전용 CLI입니다.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "inLanguage": "ko",
+  "image": "https://suikit.dev/blog/img/og-deepbook-inspector-oss.png",
+  "mainEntityOfPage": "https://suikit.dev/blog/deepbook-inspector-oss.ko.html",
+  "author": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "SuiKit Blog",
+    "url": "https://suikit.dev/blog/"
+  }
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/index.ko.html"}, {"@type": "ListItem", "position": 3, "name": "deepbook-inspector — BalanceManager 점검기를 오픈소스로 공개했습니다 (MIT)", "item": "https://suikit.dev/blog/deepbook-inspector-oss.ko.html"}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/index.ko.html">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/index.ko.html#what">키트</a>
+      <a href="/index.ko.html#inside">구성 내용</a>
+      <a href="/index.ko.html#faq">FAQ</a>
+      <a href="/blog/index.ko.html">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/blog/deepbook-inspector-oss.html">EN</option><option value="/blog/deepbook-inspector-oss.pt.html">PT</option><option value="/blog/deepbook-inspector-oss.ko.html" selected>KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>월렛 연결 &amp; 결제<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+
+<article class="post container">
+  <p class="post-meta"><time datetime="2026-12-05">Dec 2026</time> · 엔지니어링 · 6분 분량</p>
+  <h1>deepbook-inspector — BalanceManager 점검기를 오픈소스로 공개했습니다 (MIT)</h1>
+
+  <p>소스 코드 판매에는 신뢰 문제가 있습니다: 미리 볼 수 없는 repo에 $100를
+  내고 싶은 사람은 없습니다. 타당합니다. 그래서 내부 점검 스크립트의 무료
+  버전을 — 공개 SDK만으로 재작성해서 —
+  <a href="https://github.com/suikit/deepbook-inspector" target="_blank"
+  rel="noopener">github.com/suikit/deepbook-inspector</a>에 MIT로
+  공개했습니다. 비공개 킷과 같은 주석 스타일, 같은 엔지니어링 기준이고,
+  실제로 유용한 일을 합니다.</p>
+
+  <h2>무엇을 하는가</h2>
+
+  <p>DeepBook V3 BalanceManager의 object id를 가리키면, 모든 봇이 거래 전에
+  묻는 세 가지 질문에 답합니다:</p>
+
+  <ul>
+    <li><strong>잔액</strong> — 추적된 풀에서 코인별 free / locked / settled
+    (<a href="/blog/deepbook-balancemanager-locked-balances.ko.html">잔액 모델
+    기사</a>의 세 상태).</li>
+    <li><strong>오픈 주문</strong> — 지금 매니저가 뒷받침하는 주문과 그 뒤에
+    잠긴 양.</li>
+    <li><strong>DEEP 수수료 상태</strong> — free DEEP 대 탐지 주문의 예상
+    수수료: <a href="/blog/deepbook-moveabort-paywithdeep.ko.html">MoveAbort
+    code 3</a> 함정을 abort <em>전에</em> 예측하는 점검.</li>
+  </ul>
+
+  <pre><code>$ node inspect.mjs 0x&lt;your-manager-id&gt;
+
+BalanceManager 0x...
+transport: https://fullnode.mainnet.sui.io:443
+
+FREE BALANCES
+  ...
+POOLS (locked = committed to open orders, settled = fill proceeds)
+  ...
+DEEP FEE CHECK (MoveAbort code=3 risk)
+  free DEEP: 0   ~fee for a 1-SUI taker order: 0.011353 DEEP
+  status: N/A — no DEEP held. Place orders with pay_with_deep=false.
+
+Done. Read-only inspection — nothing was signed or submitted.</code></pre>
+
+  <h2>읽는 법</h2>
+
+  <p>출력은 이전 글의 모델과 1:1로 대응합니다: <em>free</em>가 NAV보다 작아
+  보이면 그 차이는 <em>locked</em>(오픈 주문 뒷받침) 또는
+  <em>settled</em>(회수 대기 중인 체결 수익)에 있습니다. DEEP 줄에서 free
+  DEEP이 탐지 수수료를 못 낸다고 하면, 다음 주문은 code 3으로 abort됩니다 —
+  바로 <code>pay_with_deep=false</code> 기본값이 존재하는 이유의 그
+  실패입니다.</p>
+
+  <h2>설계상 읽기 전용</h2>
+
+  <p>도구는 공개 SDK만 사용합니다 — <code>@mysten/sui</code>(gRPC 전송)와
+  <code>@mysten/deepbook-v3</code>. 아무것도 서명하지도 제출하지도
+  않습니다; 할 수 있는 최악의 일은 잔액을 출력하는 것뿐입니다. 배포 전마다
+  매니저에 대해 실행하세요 — 킷 자체가 어떻게 작성되었는지 보고 싶다면
+  소스를 읽어보세요.</p>
+
+  <h2>결과</h2>
+
+  <p>이것이 유료 킷과 같은 엔지니어링 스타일입니다 — GitHub에 MIT로: 내기
+  전에 코드를 검사하세요.</p>
+  <p class="post-outro">SuiKit은 DeepBook V3 봇 소스 키트입니다 — 여기서 설명한 패턴이 그대로 포함되어 있습니다. <a href="/">키트 보기 →</a></p>
+  <p><a href="/blog/index.ko.html">← 모든 글로</a></p>
+  <p class="share">공유: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fdeepbook-inspector-oss.ko.html&text=deepbook-inspector+%E2%80%94+BalanceManager+점검기를+오픈소스로+공개했습니다+(MIT)" target="_blank" rel="noopener">X</a></p>
+  <div class="related">
+    <h4>블로그의 다른 글</h4>
+    <a href="/blog/inside-the-kit-readme.ko.html">킷 내부 — 실제 README 발췌</a>
+    <a href="/blog/deepbook-balancemanager-locked-balances.ko.html">BalanceManager — free·locked·settled, 잔액의 실체</a>
+    <a href="/blog/deepbook-moveabort-paywithdeep.ko.html">MoveAbort code 3 — 조용한 pay_with_deep 실패</a>
+    <a href="/blog/what-is-suikit-how-to-buy.ko.html">SuiKit이란 — 그리고 구매 방법</a>
+  </div>
+</article>
+</article>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/index.ko.html#what">키트</a>
+        <a href="/index.ko.html#inside">구성 내용</a>
+        <a href="/index.ko.html#get">액세스 받기</a>
+        <a href="/blog/index.ko.html">Blog</a>
+      </div>
+      <div>
+        <h4>프로토콜</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>네트워크</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.ko.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>법적 고지</h4>
+        <a href="/legal.ko.html">약관 &amp; 개인정보</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pay with Sui wallet">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · 비공개 repo 액세스</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">계속하려면 Sui 월렛을 선택하세요.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">결제 계정 <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">한 건의 트랜잭션에 서명합니다: <strong>$100 USDC → 판매자</strong>. gas는 평소처럼 월렛의 SUI로 지불됩니다.</p>
+      <button class="btn btn-ink" id="pay-btn">$100 USDC 결제</button>
+      <p class="sec-note">🔒 서명은 이 USDC 전송에만 적용됩니다.<br>시드 문구는 절대 공유하지 마세요 — 저희는 요구하지 않습니다.</p>
+      <button class="link-btn" id="pay-back">← 다른 월렛 선택</button>
+      <p class="muted small">다른 월렛에서 이미 결제했다면 digest를
+      <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a>에 보내주세요 — 다시 결제할 필요 없습니다.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>결제가 전송되었습니다.</strong></p>
+      <p class="muted small">트랜잭션 digest:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">복사</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">suiscan에서 보기 ↗</a>
+      </div>
+      <div class="done-note">
+        <p>액세스를 완료하려면 Telegram 봇을 여세요 — digest가 자동으로 첨부됩니다. 결제를 검증한 뒤
+        <strong>GitHub 사용자명</strong> (선택적으로 <strong>이메일</strong>
+        도 함께 — 우선 초대용)을 물어봅니다. 초대는 보통 1분 이내에 도착합니다. 문제가 생기면 봇에 메시지를 보내세요 — 사람이 확인합니다.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram 봇 열기 →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>문제가 발생했습니다</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">다시 시도</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">연결됨: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">연결 해제</button>
+    </div>
+    <p class="pay-foot">결제는 판매자 주소로 온체인 정산됩니다. 커스터디도, 카드 데이터도 없습니다. 서명을 요청하는 것은 USDC 전송뿐 — 시드 문구나 개인키는 절대 요구하지 않습니다.</p>
+  </div>
+</div>
+
+
+<script type="module" src="/js/main.js?v=20261130"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

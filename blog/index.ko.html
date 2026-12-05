@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>블로그 — SuiKit</title>
 <meta name="description" content="Engineering notes from building a DeepBook V3 bot kit on Sui — payment verification, on-chain edge cases, and production fixes.">
@@ -10,10 +11,27 @@
 <link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/index.pt.html">
 <link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/index.ko.html">
 <link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/">
+<meta property="og:title" content="블로그 — SuiKit">
+<meta property="og:description" content="Engineering notes from building a DeepBook V3 bot kit on Sui — payment verification, on-chain edge cases, and production fixes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+
+<meta property="og:url" content="https://suikit.dev/blog/index.ko.html">
+<meta property="og:image" content="https://suikit.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="블로그 — SuiKit">
+<meta name="twitter:description" content="Engineering notes from building a DeepBook V3 bot kit on Sui — payment verification, on-chain edge cases, and production fixes.">
+<meta name="twitter:image" content="https://suikit.dev/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "SuiKit Blog", "url": "https://suikit.dev/blog/", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "SuiKit", "url": "https://suikit.dev/", "sameAs": ["https://github.com/suikit"]}, "blogPost": [{"@type": "BlogPosting", "headline": "Inside the kit — excerpts from the actual README", "url": "https://suikit.dev/blog/inside-the-kit-readme.html"}, {"@type": "BlogPosting", "headline": "What is SuiKit — and how to buy it", "url": "https://suikit.dev/blog/what-is-suikit-how-to-buy.html"}, {"@type": "BlogPosting", "headline": "DeepBook V3 MoveAbort code 3 — the silent pay_with_deep failure", "url": "https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html"}, {"@type": "BlogPosting", "headline": "Sui deprecated public JSON-RPC — migrating to GraphQL", "url": "https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html"}, {"@type": "BlogPosting", "headline": "DeepBook V3 BalanceManager — free vs locked vs settled", "url": "https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html"}, {"@type": "BlogPosting", "headline": "Atomic cancel+place — the PTB pattern that kills the gap", "url": "https://suikit.dev/blog/sui-ptb-atomic-orders.html"}, {"@type": "BlogPosting", "headline": "DeepBook V3 BalanceManager — the lifecycle every bot needs", "url": "https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html"}, {"@type": "BlogPosting", "headline": "deepbook-inspector — our open-sourced BalanceManager sanity checker", "url": "https://suikit.dev/blog/deepbook-inspector-oss.html"}]}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
 <link rel="stylesheet" href="/css/style.css?v=20261130">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/index.ko.html"}]}</script>
 </head>
 <body>
 
@@ -41,6 +59,28 @@
 
 <main class="container">
   <ul class="post-list">
+    <li>
+      <a href="/blog/deepbook-inspector-oss.ko.html">
+        <span class="post-date">Dec 2026</span>
+        <div class="post-title">deepbook-inspector — 오픈소스 BalanceManager 점검기</div>
+        <p class="post-excerpt">BalanceManager의 free/locked/settled 잔액, 오픈 주문, MoveAbort code 3을 예측하는 DEEP 수수료 점검을 출력하는 읽기 전용 MIT CLI.</p>
+        </a>
+      </li>
+    <li>
+      <a href="/blog/deepbook-balancemanager-lifecycle.ko.html">
+        <span class="post-date">Dec 2026</span>
+        <div class="post-title">BalanceManager — 모든 봇이 필요한 라이프사이클</div>
+        <p class="post-excerpt">create_bm → deposit → generate_trade_proof → 주문 → withdraw: 다섯 단계, 그리고 첫 봇마다 걸리는 트랜잭션당 증명 규칙.</p>
+        </a>
+      </li>
+    <li>
+      <a href="/blog/sui-ptb-atomic-orders.ko.html">
+        <span class="post-date">Dec 2026</span>
+        <div class="post-title">Atomic cancel+place — 빈틈을 없애는 PTB 패턴</div>
+        <p class="post-excerpt">한 tx에서 취소하고 다음 tx에서 배치하면 그 사이에 끼어듭니다. Sui PTB는 리밸런스를 원자적으로 만듭니다 — 증명 하나, 서명 하나, 전부 아니면 전무.</p>
+        </a>
+      </li>
+
       <li>
         <a href="/blog/inside-the-kit-readme.ko.html">
         <span class="post-date">2026.11</span>

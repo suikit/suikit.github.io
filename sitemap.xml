@@ -5,19 +5,21 @@
     <loc>https://suikit.dev/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/index.ko.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://suikit.dev/index.pt.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/index.ko.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/"/>
-  </url>
-  <url>
-    <loc>https://suikit.dev/legal.html</loc>
-  </url>
-  <url>
-    <loc>https://suikit.dev/legal.pt.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://suikit.dev/index.ko.html</loc>
@@ -25,50 +27,368 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/index.pt.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/index.ko.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/"/>
-  </url>
-  <url>
-    <loc>https://suikit.dev/legal.ko.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://suikit.dev/blog/</loc>
-  </url>
-  <url>
-    <loc>https://suikit.dev/blog/what-is-suikit-how-to-buy.html</loc>
-  </url>
-  <url>
-    <loc>https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/index.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://suikit.dev/blog/index.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/index.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://suikit.dev/blog/index.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/index.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://suikit.dev/blog/what-is-suikit-how-to-buy.pt.html</loc>
+    <loc>https://suikit.dev/blog/inside-the-kit-readme.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/inside-the-kit-readme.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/inside-the-kit-readme.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/inside-the-kit-readme.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/inside-the-kit-readme.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://suikit.dev/blog/what-is-suikit-how-to-buy.ko.html</loc>
+    <loc>https://suikit.dev/blog/inside-the-kit-readme.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/inside-the-kit-readme.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/inside-the-kit-readme.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/inside-the-kit-readme.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/inside-the-kit-readme.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/inside-the-kit-readme.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/inside-the-kit-readme.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/inside-the-kit-readme.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/inside-the-kit-readme.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/inside-the-kit-readme.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html"/>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-balancemanager-locked-balances.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html"/>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-balancemanager-locked-balances.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html"/>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html"/>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-moveabort-paywithdeep.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html"/>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-moveabort-paywithdeep.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html"/>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html"/>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://suikit.dev/blog/sui-jsonrpc-graphql-migration.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html"/>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://suikit.dev/blog/sui-jsonrpc-graphql-migration.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html"/>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
-  <url><loc>https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://suikit.dev/blog/deepbook-moveabort-paywithdeep.pt.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://suikit.dev/blog/deepbook-moveabort-paywithdeep.ko.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://suikit.dev/blog/deepbook-balancemanager-locked-balances.pt.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://suikit.dev/blog/deepbook-balancemanager-locked-balances.ko.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://suikit.dev/faq.html</loc></url>
-  <url><loc>https://suikit.dev/faq.pt.html</loc></url>
-  <url><loc>https://suikit.dev/faq.ko.html</loc></url>
-  <url><loc>https://suikit.dev/contact.html</loc></url>
-  <url><loc>https://suikit.dev/contact.pt.html</loc></url>
-  <url><loc>https://suikit.dev/contact.ko.html</loc></url>
-  <url><loc>https://suikit.dev/blog/inside-the-kit-readme.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://suikit.dev/blog/inside-the-kit-readme.pt.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://suikit.dev/blog/inside-the-kit-readme.ko.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://suikit.dev/blog/what-is-suikit-how-to-buy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.html"/>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/what-is-suikit-how-to-buy.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.html"/>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/what-is-suikit-how-to-buy.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/what-is-suikit-how-to-buy.html"/>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/faq.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/faq.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/faq.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/faq.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/faq.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/faq.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/faq.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/faq.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/faq.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/faq.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/faq.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/contact.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/contact.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/contact.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/contact.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/contact.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/contact.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/contact.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/contact.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/contact.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/contact.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/contact.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/legal.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/legal.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/legal.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/legal.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/legal.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/legal.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/legal.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/legal.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/legal.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/legal.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/legal.html"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/sui-ptb-atomic-orders.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-balancemanager-lifecycle.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-inspector-oss.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-inspector-oss.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-inspector-oss.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-inspector-oss.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-inspector-oss.html"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-inspector-oss.pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-inspector-oss.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-inspector-oss.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-inspector-oss.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-inspector-oss.html"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suikit.dev/blog/deepbook-inspector-oss.ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-inspector-oss.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-inspector-oss.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-inspector-oss.ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-inspector-oss.html"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

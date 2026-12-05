@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DeepBook V3 BalanceManager — free vs locked vs settled, and where your balance actually is | SuiKit Blog</title>
 <meta name="description" content="Your wallet shows the funds, but your bot aborts with insufficient balance — or fills never come back. On DeepBook V3 your balance lives in a BalanceManager with three states. How free, locked, and settled actually work, and the settled-sweep pattern that keeps funds moving.">
@@ -15,6 +17,10 @@
 <link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
 <link rel="stylesheet" href="/css/style.css?v=20261130">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ko_KR">
+
 <meta property="og:title" content="DeepBook V3 BalanceManager — free vs locked vs settled, and where your balance actually is">
 <meta property="og:description" content="Your wallet shows the funds, but your bot aborts with insufficient balance — or fills never come back. On DeepBook V3 your balance lives in a BalanceManager with three states. How free, locked, and settled actually work, and the settled-sweep pattern that keeps funds moving.">
 <meta property="og:url" content="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html">
@@ -27,18 +33,21 @@
   "headline": "DeepBook V3 BalanceManager — free vs locked vs settled, and where your balance actually is",
   "description": "Your wallet shows the funds, but your bot aborts with insufficient balance — or fills never come back. On DeepBook V3 your balance lives in a BalanceManager with three states. How free, locked, and settled actually work, and the settled-sweep pattern that keeps funds moving.",
   "datePublished": "2026-11-23",
+  "dateModified": "2026-12-05",
   "inLanguage": "en",
   "image": "https://suikit.dev/og.png",
   "mainEntityOfPage": "https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html",
   "author": {
     "@type": "Organization",
     "name": "SuiKit",
-    "url": "https://suikit.dev/"
+    "url": "https://suikit.dev/",
+    "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
   },
   "publisher": {
     "@type": "Organization",
     "name": "SuiKit",
-    "url": "https://suikit.dev/"
+    "url": "https://suikit.dev/",
+    "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
   },
   "isPartOf": {
     "@type": "Blog",
@@ -47,6 +56,7 @@
   }
 }
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/"}, {"@type": "ListItem", "position": 3, "name": "DeepBook V3 BalanceManager — free vs locked vs settled, and where your balance actually is", "item": "https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html"}]}</script>
 </head>
 <body>
 
@@ -149,6 +159,8 @@ tx.moveCall({
   <p class="share">Share: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fdeepbook-balancemanager-locked-balances.html&text=DeepBook+V3+BalanceManager+%E2%80%94+free+vs+locked+vs+settled%2C+and+where+your+balance+actually+is" target="_blank" rel="noopener">X</a></p>
   <div class="related">
     <h4>More from the blog</h4>
+    <a href="/blog/deepbook-inspector-oss.html">deepbook-inspector — our open-sourced BalanceManager sanity checker</a>
+    <a href="/blog/sui-ptb-atomic-orders.html">Atomic cancel+place — the PTB pattern that kills the gap</a>
     <a href="/blog/inside-the-kit-readme.html">Inside the kit — excerpts from the actual README</a>
     <a href="/blog/deepbook-moveabort-paywithdeep.html">DeepBook V3 MoveAbort code 3 — the silent pay_with_deep failure</a>
     <a href="/blog/sui-jsonrpc-graphql-migration.html">Sui deprecated public JSON-RPC — migrating to GraphQL</a>

@@ -1,0 +1,954 @@
+# SuiKit — full content dump
+> All public pages and engineering articles (English). Canonical: https://suikit.dev/
+
+
+---
+
+Source: https://suikit.dev/blog/what-is-suikit-how-to-buy.html
+
+# What is SuiKit — and how to buy it
+
+  
+
+SuiKit is a **source-available development kit** for building trading
+  bots on DeepBook V3, Sui's central limit order book. It is the hardened skeleton of a
+  bot that has actually run on mainnet — sold as source code and documentation, not as
+  a service, a signal feed, or a promise of profit.
+
+  
+## What you get
+
+  
+    
+- **Execution engine** — the full BalanceManager lifecycle (free vs.
+    locked balances), atomic cancel-and-place, MoveAbort code-3 mitigation, gas-reserve
+    logic.
+    
+- **Decision layer** — a deterministic 5-phase quant engine. An
+    optional DeepSeek overlay exists, but no LLM ever touches the order book.
+    
+- **Ops tooling** — live HTML dashboards, Telegram alerts, fill and
+    cost-basis tracking, an error watcher, and stagnation monitoring out of the box.
+  
+
+  
+
+Everything arrives as a private GitHub repository you clone and read. A good way to
+  use it: point an AI coding agent at the repo — it starts from working answers instead
+  of guesses.
+
+  
+## What it is not
+
+  
+    
+- Not a managed service — you run it yourself.
+    
+- Not a signal group — no calls, no copy-trading.
+    
+- No profit guarantee — the strategies are reference implementations for study.
+    
+- Not an official product — SuiKit is independent and not affiliated with Mysten
+    Labs, the Sui Foundation, or DeepBook.
+  
+
+  
+## How to buy — step by step
+
+  
+    
+- **1. Open the checkout** — click “Connect Wallet & Pay” on the
+    [landing page](/).
+    
+- **2. Connect a Sui wallet** — Slush, Sui Wallet, Suiet, or any
+    wallet-standard Sui wallet. On mobile, open the page inside your wallet app's
+    built-in browser.
+    
+- **3. Pay 100 USDC (Sui mainnet)** — one signature, one USDC
+    transfer. Gas is paid in SUI by your wallet as usual. That's the only thing we will
+    ever ask you to sign.
+    
+    
+- **4. Open the Telegram bot** — the payment screen links to
+    [@sui_kit_bot](https://t.me/sui_kit_bot)
+    with your transaction digest attached.
+    
+    
+- **5. Send your GitHub username** — the bot verifies the digest
+    on-chain, then invites you to the private repo. It usually takes under a minute.
+    Adding your email is optional — it gets you priority invites to extended editions.
+    
+  
+
+  
+  
+
+**Paying from a wallet you can't connect?** Send 100 USDC to the
+  seller address shown in the checkout from any wallet or exchange, then send the
+  transaction digest to the bot the same way. Verification is on-chain — it doesn't
+  matter which wallet paid.
+
+  
+
+Early access is $100 USDC; the regular price will be $199. One payment, lifetime
+  repository access.
+
+---
+
+Source: https://suikit.dev/blog/inside-the-kit-readme.html
+
+# Inside the kit — excerpts from the actual README
+
+  
+
+Buyers get the full repository — README, docs, tests, and the strategy
+  spec. Instead of describing it second-hand, this post shows real excerpts
+  from the `README.md` that ships inside. Sections are trimmed for
+  length; nothing here is rewritten for marketing.
+
+  
+## What this kit is — and isn't
+
+  
+    
+
+**What this kit is**: infrastructure and working code you
+    can study, fork, and adapt to build your own on-chain strategies on
+    DeepBook V3.
+    
+
+**What this kit is not**: a profit-generating machine,
+    investment advice, or a managed product.
+  
+
+  
+## Why this kit exists
+
+  
+
+DeepBook V3 keeps all order state on-chain inside a
+  `BalanceManager` object. Getting a bot to run reliably against it
+  requires solving problems the official docs only hint at. This kit ships
+  working answers:
+  
+    
+- **BalanceManager free / locked / settled lifecycle** —
+    funds placed into orders are *locked*, fills land in
+    *settled*, and only *free* balances are usable. The kit reads
+    all three states and sweeps settled balances back to free inside the same
+    transaction as order placement.
+    
+- **Atomic cancel + place** — every re-grid is a single
+    Programmable Transaction Block (PTB):
+    `generate_proof_as_owner` → `cancel_all_orders` →
+    `withdraw_settled_amounts` → N × `place_limit_order`
+    → `withdraw_settled_amounts` again.
+    
+- **Object-version discipline** — every executed TX mutates
+    the shared BalanceManager, so its version changes on success *and*
+    on MoveAbort. An in-memory version/digest cache is updated from every TX
+    result, eliminating version-conflict cascades.
+    
+- **MoveAbort code=3 (insufficient DEEP fee) avoidance** —
+    orders are placed with `pay_with_deep=false` and a configurable
+    DEEP fee buffer is preserved during cleanup.
+    
+- **7-day order TTL with auto re-extension** — orders older
+    than `orderRefreshAgeMs` are automatically re-placed at the same
+    price before they die on-chain.
+    
+- **Direct gRPC connectivity** — Sui's public JSON-RPC is
+    sunset. A compatibility wrapper maps `SuiGrpcClient` onto the
+    legacy `SuiClient` API surface, so no strategy code had to
+    change.
+    
+- **Never touch the book on bad data** — when price or
+    balance reads fail, the engine refuses to place *or* cancel orders.
+    Stale frozen prices are blacklisted.
+    
+- **Fill detection & cost basis** — fills are detected
+    by diffing free/locked/settled balances between loop iterations; realized
+    PnL and a hold-vs-bot benchmark are tracked.
+    
+- **Operational hardening** — PID lock, crash guard with
+    auto-restart, keepalive heartbeat, immediate log flushing.
+    
+- **Observability** — live HTML dashboard plus Telegram fill
+    alerts, daily digest, and remote commands.
+  
+
+  
+## Architecture at a glance
+
+  
+
+bot_deepbook.mjs  (5-min main loop)
+   │
+   ├─ SuiClient (src/lib/suiClient.js)        gRPC transport, legacy API shape
+   ├─ DeepBookService (src/services/)         atomic cancel+place PTBs, settles, gas sweep
+   ├─ portfolioStats (src/utils/)             free + locked + settled BalanceManager reads
+   ├─ LlmStrategyService                      decision batch every 15 min (or ±1.2% move)
+   │     └─ MultiAgentDecisionEngine          5-phase quant engine + single DeepSeek overlay
+   ├─ TelegramService                         fills, digest, remote control
+   └─ writeLiveDashboard                      logs/latest.html live dashboard
+  
+
+The decision core is a **deterministic 5-phase quant engine**
+  that consumes price, volatility, z-scores, 20d-high distance, 4h/1h momentum
+  and fill history. A **single** DeepSeek API call optionally
+  overlays a regime/size adjustment — the bot keeps running on quant decisions
+  alone if the API is down.
+
+  
+## Directory layout
+
+  
+
+bot_deepbook.mjs            Main loop & order orchestration (~2,800 lines)
+cancel_all_orders.mjs       Emergency cancel-all utility
+src/
+  lib/                      gRPC client wrapper, pool constants, strategy policy,
+                            order-clip helpers, logging
+  services/                 DeepBookService (execution), LlmStrategyService,
+                            MultiAgentDecisionEngine (quant + DeepSeek overlay),
+                            NewsService, TelegramService, ShadowComparisonService
+  agent/                    Orchestrator, regime machine, risk manager,
+                            SLA tracker, error watcher, performance learner
+  strategies/               ProfitMaximizerStrategy, LadderStrategy
+  prediction/               Price predictors & analyzers (SUI focus)
+  utils/                    portfolioStats (free/locked/settled), trailing
+                            manager, live dashboard writer
+scripts/                    create_balance_manager, verify_grpc,
+                            check_balance_manager, telegram_control,
+                            daily strategy batch, git-deploy helpers
+tests/                      node:test suites (npm test — 31 passing)
+docs/ARCHITECTURE.md        Deep-dive on the engine & execution design
+STRATEGY.md                 The live strategy spec
+TELEGRAM.md                 Telegram bot setup & commands
+
+  
+## Verify before you trade
+
+  
+
+The kit ships read-only verification scripts so you can confirm
+  connectivity before risking a single order:
+  
+
+node scripts/verify_grpc.mjs              # steps 1–4: read-only checks
+node scripts/verify_grpc.mjs --cancel     # step 5: submits one cancel TX
+node scripts/verify_grpc.mjs --cancel --buy   # step 6: one ≤$10 test buy
+node scripts/check_balance_manager.mjs    # dump BalanceManager structure
+
+  
+## Not shown here
+
+  
+
+The full README, `docs/GETTING_STARTED.md` walkthrough,
+  `docs/ARCHITECTURE.md` engine deep-dive,
+  `STRATEGY.md` live strategy spec, `TELEGRAM.md`, the
+  complete `.env.example`, and the 31-test suite all ship inside
+  the repo — along with every future commit on main.
+
+  
+
+Prefer to inspect the code first? Our BalanceManager inspector is open source (MIT) on [GitHub →](https://github.com/suikit/deepbook-inspector)
+
+---
+
+Source: https://suikit.dev/blog/deepbook-inspector-oss.html
+
+# deepbook-inspector — we open-sourced our BalanceManager sanity checker (MIT)
+
+  
+
+Selling source code has a trust problem: nobody wants to pay $100 for a
+  repo they can't preview. Fair. So we published the free counterpart of our
+  internal check script — rewritten on public SDKs only — at
+  [github.com/suikit/deepbook-inspector](https://github.com/suikit/deepbook-inspector), MIT licensed. It is
+  the same commenting style and engineering standard as the private kit, and
+  it actually does something useful.
+
+  
+## What it does
+
+  
+
+Point it at a DeepBook V3 BalanceManager object id and it answers the
+  three questions every bot asks before trading:
+
+  
+    
+- **Balances** — free / locked / settled per coin across
+    the tracked pools (the three states from the
+    [balance-model
+    article](/blog/deepbook-balancemanager-locked-balances.html)).
+    
+- **Open orders** — which orders the manager is backing
+    right now and how much is locked behind them.
+    
+- **DEEP fee health** — free DEEP vs the estimated fee for
+    a probe order: the check that predicts the
+    [MoveAbort code 3](/blog/deepbook-moveabort-paywithdeep.html)
+    trap *before* the abort.
+  
+
+  
+```
+$ node inspect.mjs 0x
+
+BalanceManager 0x...
+transport: https://fullnode.mainnet.sui.io:443
+
+FREE BALANCES
+  ...
+POOLS (locked = committed to open orders, settled = fill proceeds)
+  ...
+DEEP FEE CHECK (MoveAbort code=3 risk)
+  free DEEP: 0   ~fee for a 1-SUI taker order: 0.011353 DEEP
+  status: N/A — no DEEP held. Place orders with pay_with_deep=false.
+
+Done. Read-only inspection — nothing was signed or submitted.
+```
+
+  
+## How to read it
+
+  
+
+The output maps directly onto the model from the previous posts: if
+  *free* looks smaller than your NAV, the difference is sitting in
+  *locked* (backing open orders) or *settled* (fill proceeds
+  waiting to be swept). If the DEEP line says your free DEEP can't cover the
+  probe fee, your next order aborts with code 3 — exactly the failure the
+  `pay_with_deep=false` default exists to avoid.
+
+  
+## Read-only by design
+
+  
+
+The tool is built only on public SDKs — `@mysten/sui`
+  (gRPC transport) and `@mysten/deepbook-v3`. It signs nothing and
+  submits nothing; the worst it can do is print a balance. Run it against your
+  manager before every deploy — and read the source if you want to see how
+  the kit itself is written.
+
+  
+## Result
+
+  
+
+This is the same engineering style as the paid kit — MIT on GitHub:
+  inspect the code before you pay.
+
+---
+
+Source: https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html
+
+# DeepBook V3 BalanceManager — create, deposit, proof, withdraw: the lifecycle every bot needs
+
+  
+
+DeepBook V2 tracked order ownership with capability objects. V3 replaced
+  that with the **BalanceManager** — an on-chain object that
+  holds the balances backing your orders. Nothing reaches the book that the
+  manager can't cover, and nothing comes back to your wallet until you
+  explicitly withdraw.
+
+  
+## The lifecycle
+
+  
+
+Every bot ends up implementing the same five stages:
+
+  
+    
+- **create_bm** — build the manager object on-chain, keep
+    its object id. One manager per strategy instance keeps accounting clean.
+    
+- **deposit** — move coins in with
+    `deposit_into_manager`, per coin type. An empty manager backs
+    zero orders.
+    
+- **proof** — before any call that touches the manager,
+    generate a trade proof inside the same transaction.
+    
+- **trade** — order calls take the manager object plus the
+    proof: place, cancel, settle, withdraw.
+    
+- **withdraw** — `withdraw_from_manager` moves
+    free balance back to your wallet; fill proceeds need
+    `withdraw_settled_amounts` first.
+  
+
+  
+```
+// skeleton — adjust names to your SDK version
+const tx = new Transaction();
+const bm = tx.moveCall({
+  target: `${PKG}::balance_manager::new` });
+tx.moveCall({
+  target: `${PKG}::balance_manager::deposit`,
+  arguments: [bm, suiCoin],
+  typeArguments: ['0x2::sui::SUI'] });
+const proof = tx.moveCall({
+  target: `${PKG}::balance_manager::generate_proof_as_trader`,
+  arguments: [bm] });
+// then: place_limit_order(pool, bm, proof, ...) in the same PTB
+```
+
+  
+## Rules that bite
+
+  
+    
+- **Proofs are per-transaction.** The trade proof is
+    produced inside a PTB and consumed by it — you cannot cache it across
+    transactions. Generate it at the top of every block, then let every
+    moveCall consume it (see the
+    [atomic PTB pattern](/blog/sui-ptb-atomic-orders.html)).
+    
+- **Deposit before proof.** A manager with no balance backs
+    no orders — deposit in the same block or an earlier one, just keep the
+    order right.
+    
+- **The manager is shared.** Treat it as a shared object:
+    pin its version when building the block and expect contention retries
+    under load.
+    
+- **Three states, not one.** Everything the manager holds is
+    free, locked, or settled — the gotchas live in the
+    [dedicated
+    article](/blog/deepbook-balancemanager-locked-balances.html).
+    
+- **Verify before you trade.**
+    `node inspect.mjs <manager-id>` dumps the manager's three
+    states read-only — our
+    [open-sourced inspector](/blog/deepbook-inspector-oss.html)
+    does exactly that.
+  
+
+  
+## Operational rules
+
+  
+    
+- **One manager per strategy instance.** Accounting,
+    locked-balance forensics, and cleanup stay scoped.
+    
+- **Keep gas in the wallet, not the manager.** Manager
+    balances back orders; SUI for gas stays outside.
+    
+- **Sweep settled inside the rebalance PTB** — never as a
+    separate job that can be skipped.
+  
+
+  
+## Result
+
+  
+
+Once the lifecycle is a fixed five stages — create, deposit, proof,
+  trade, sweep+withdraw — the "missing balance" class of bugs reduces to the
+  three-state model, and the proof-per-tx rule stops being a surprise.
+
+---
+
+Source: https://suikit.dev/blog/sui-ptb-atomic-orders.html
+
+# Atomic cancel+place — why your quotes get gamed between transactions
+
+  
+
+The naïve rebalance loop goes: tx1 calls `cancel_all_orders`,
+  tx2 places the fresh grid. Between those two checkpoints your old quotes are
+  committed-gone and the new ones are not yet live. Two things go wrong in that
+  window — and both hurt.
+
+  
+
+**First, the silent exit.** If tx2 aborts (MoveAbort code 3,
+  stale shared-object version, gas), tx1's cancels already committed — your bot
+  now holds zero live orders and may not notice for minutes. **Second,
+  the gap is public.** Anyone polling the book sees your quotes
+  disappear; a competitor re-prices into the hole where your grid was.
+
+  
+## What a Programmable Transaction Block gives you
+
+  
+
+On Sui, a PTB executes up to 1,024 commands as a single checkpoint:
+  every `moveCall` sees the outputs of the previous calls, and
+  either the entire block commits or none of it does. For a market maker the
+  unit of work stops being "the order" and becomes "the rebalance".
+
+  
+```
+// one PTB = one atomic rebalance
+const tx = new Transaction();
+
+// one trade proof, consumed by every call below
+const [managerObj, proof] = managerAndProof(tx, config);
+
+// satellite cleanup: stale orders on non-core pools
+for (const pool of stalePools)
+  tx.moveCall({ target: `${PKG}::pool::cancel_all_orders`,
+    arguments: [tx.object(pool.id), managerObj, proof],
+    typeArguments: [pool.baseType, pool.quoteType] });
+
+// core pool: cancel all, then place the new grid
+tx.moveCall({ target: `${PKG}::pool::cancel_all_orders`,
+  arguments: [tx.object(config.id), managerObj, proof],
+  typeArguments: [config.baseType, config.quoteType] });
+for (const order of allOrders)
+  tx.moveCall({ target: `${PKG}::pool::place_limit_order`,
+    arguments: [tx.object(config.id), managerObj, proof,
+                /* clientOrderId · expType · price · qty · side */],
+    typeArguments: [config.baseType, config.quoteType] });
+
+// recycle fill proceeds in the same transaction
+tx.moveCall({ target: `${PKG}::pool::withdraw_settled_amounts`,
+  arguments: [tx.object(config.id), managerObj, proof],
+  typeArguments: [config.baseType, config.quoteType] });
+
+await client.signAndExecute({ transaction: tx });
+```
+
+  
+## Why atomicity is the whole point
+
+  
+    
+- **No window.** Cancel and place commit in the same
+    checkpoint — nobody trades into the gap between your old quotes dying and
+    the new ones arriving.
+    
+- **All-or-nothing rollback.** If a place call aborts —
+    [MoveAbort code 3](/blog/deepbook-moveabort-paywithdeep.html),
+    stale price, locked DEEP — the cancels roll back with it. You keep the old
+    quotes instead of holding nothing.
+    
+- **One proof, one signature.** The trade proof is produced
+    once at the top of the block and consumed by every call in it — the same
+    goes for the wallet signature and the gas checkpoint.
+    
+- **Amortized gas.** A 40-order grid pays for one
+    checkpoint, not forty.
+  
+
+  
+## The limits that still apply
+
+  
+
+Atomicity fixes the window, not the inputs:
+
+  
+    
+- **1,024 commands per PTB.** Very large grids split across
+    transactions — split by pool, never mid-book.
+    
+- **Shared objects still contend.** The pool and the manager
+    are shared objects; under contention the transaction retries — but it never
+    half-applies.
+    
+- **A revert still costs gas.** Check price freshness
+    *before* building the block; an atomic revert is cheaper than a
+    staged failure but not free.
+  
+
+  
+## Operational rules we landed on
+
+  
+    
+- **One PTB per pool per rebalance round.** The pool is the
+    natural unit — split there, not inside the book.
+    
+- **Sweep settled in the same PTB.** Fill proceeds recycle
+    while you rebalance (see the
+    [three-state
+    balance model](/blog/deepbook-balancemanager-locked-balances.html)).
+    
+- **Fold satellite cleanup into the block** when the grid
+    rotates — stale orders on non-core pools die in the same checkpoint.
+    
+- **Bound the command count.** Split at ~200 commands well
+    before the 1,024 cap; smaller blocks also revert cheaper.
+  
+
+  
+## Result
+
+  
+
+After moving the rebalance into a single PTB, "my bot has no orders"
+  failures stopped being a failure mode at all: every abort is now a no-op
+  instead of a lost position, and the gap between old and new quotes simply no
+  longer exists on-chain.
+
+---
+
+Source: https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html
+
+# DeepBook V3 MoveAbort code 3 — the silent `pay_with_deep` failure every bot hits
+
+  
+
+You place a limit order on DeepBook V3. The transaction aborts with
+  `MoveAbort ... 3` somewhere inside the pool module. No error string, no
+  hint — just a numeric code that tells you nothing. If you run a bot, this is the
+  single most common way an order silently fails.
+
+  
+## What code 3 actually means
+
+  
+
+DeepBook V3 can charge trading fees in **DEEP** tokens or in the
+  pool's quote/base coin. The choice is a flag on the order call:
+
+  
+```
+tx.moveCall({
+  target: `${DEEPBOOK_PACKAGE}::pool::place_limit_order`,
+  arguments: [ pool, balanceManager, /* …, */ payWithDeep /* bool */, /* … */ ],
+});
+```
+
+  
+
+With `pay_with_deep = true` the fee is pulled from the DEEP balance
+  held by your **BalanceManager** — the on-chain object your funds sit
+  in for trading. The abort fires when that balance can't cover the fee:
+
+  
+    
+- **Not enough DEEP at all.** You funded the manager with SUI and
+    USDC but never deposited DEEP — a very easy miss on a fresh setup.
+    
+- **DEEP exists but is locked.** Open orders lock balances,
+    including DEEP already committed to fees on other orders. Free DEEP ≠ total
+    DEEP. Your manager can hold 50 DEEP and still fail a 0.5 DEEP fee.
+  
+
+  
+
+That second case is the nasty one: the bot works for days, then starts
+  aborting as open orders accumulate and lock more DEEP. Nothing in your code
+  changed — the balance just crossed under the fee line.
+
+  
+## Detect it before the abort
+
+  
+
+The fix we ship sidesteps the flag entirely — fees are always paid in
+  the order's own proceeds, and the DEEP reserve is protected during cleanup:
+
+  
+```
+// every place_limit_order in the atomic PTB
+tx.pure.bool(false), // pay_with_deep=false: avoids code=3 on insufficient DEEP
+
+// and during satellite-pool cleanup, the fee reserve stays untouchable:
+if (sym === 'DEEP') freeBase = Math.max(0, freeBase - deepFeeBuffer);
+```
+
+  
+
+With `pay_with_deep = false` the fee is charged against the
+  order's own proceeds (the pool's quote/base coin). The fee is slightly
+  different in asset terms, but the order exists — which beats a clean abort
+  every time. A configurable `deepFeeBufferTokens` buffer (200 DEEP)
+  is subtracted from the free balance during satellite-pool unwinds, so the
+  reserve can't be swept even if you later flip the flag back on.
+
+  
+## Operational rules we landed on
+
+  
+    
+- **Default to the safe flag.** Paying fees in the order's
+    own proceeds makes code 3 structurally impossible — an empty or fully-locked
+    DEEP balance can no longer stall placement.
+    
+- **Protect the fee reserve in cleanup.**
+    `deepFeeBufferTokens` is subtracted from the free balance during
+    satellite-pool unwinds so the buffer can never be swept into an order.
+    
+- **Watch locked, not just free.** If aborts start after
+    weeks of uptime on `pay_with_deep=true`, check *locked*
+    DEEP first — accumulated open orders are the usual suspect.
+    
+- **If you want DEEP fees, gate it per order.** Compare
+    *free* DEEP to the fee estimate before each placement and only then
+    use `pay_with_deep=true` — never trust the total balance.
+  
+
+  
+## Result
+
+  
+
+Choosing the safe default turned the most common silent failure into a
+  non-event: no detection logic to get wrong, no flag to flip — the fee comes
+  out of the order's own proceeds and the order still lands. If your DeepBook
+  bot aborts with code 3, check the manager's *free* DEEP before you
+  check anything else.
+
+---
+
+Source: https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html
+
+# DeepBook V3 BalanceManager — free vs locked vs settled, and where your balance actually is
+
+  
+
+Your bot checks the wallet: 1,000 SUI ready. It places an order — abort,
+  insufficient balance. Or worse: orders fill, days pass, and the proceeds never
+  seem to come back. Both symptoms come from the same misunderstanding: on
+  DeepBook V3 your trading funds don't live in your wallet. They live in a
+  **BalanceManager**, and they exist in three different states.
+
+  
+## Free, locked, settled
+
+  
+
+A BalanceManager is the on-chain object that holds the funds your orders
+  are backed by. Every coin it tracks sits in exactly one of three states:
+
+  
+    
+- **Free** — available. Backs new orders, or can be withdrawn
+    to your wallet.
+    
+- **Locked** — committed to open orders right now. You still
+    own it, but it isn't spendable until those orders are cancelled or filled.
+    This is the state that breaks bots that only read free.
+    
+- **Settled** — proceeds of fills sitting in limbo. Not
+    locked, but not free either: nothing moves until you explicitly call
+    `withdraw_settled_amounts`.
+  
+
+  
+## Where it goes wrong in practice
+
+  
+
+**1. Reading only free.** A bot that sizes orders off the free
+  balance will under-size forever once a grid of open orders locks most of the
+  funds — and conversely, one that reads total balance will try to spend money
+  that's already committed. Reconcile free + locked against your open orders,
+  not against your wallet.
+
+  
+
+**2. Forgetting settled.** This is the silent leak. Fills
+  accumulate in the settled bucket and just sit there — your NAV is fine but
+  your deployable balance keeps shrinking. The fix is to sweep settled funds in
+  the same transaction as your order management:
+
+  
+```
+// inside the same PTB as cancel + place
+tx.moveCall({
+  target: `${PKG}::pool::withdraw_settled_amounts`,
+  arguments: [tx.object(config.id), managerObj, proof],
+  typeArguments: [config.baseType, config.quoteType],
+});
+```
+
+  
+
+Chaining `cancel_all → place_limit_order →
+  withdraw_settled_amounts` in one transaction turns settlement into a
+  non-issue: every rebalance also recycles the proceeds of whatever filled.
+
+  
+
+**3. Locked DEEP is still DEEP.** The fee balance is governed
+  by the same rules — DEEP committed to fee payment on open orders counts as
+  locked, which is why a manager holding 50 DEEP can still hit
+  [MoveAbort code 3](/blog/deepbook-moveabort-paywithdeep.html) on a
+  0.5 DEEP fee.
+
+  
+
+**4. Funds stranded across pools.** Open orders on a pool you
+  no longer trade keep their collateral locked. Periodic "satellite cleanup" —
+  cancel stale orders on non-core pools and withdraw — is required ops, not an
+  edge case.
+
+  
+## Operational rules we landed on
+
+  
+    
+- **Size against free, reconcile against open orders.** The
+    manager state, not the wallet, is the source of truth.
+    
+- **Sweep settled in the same tx** as cancel+place — never as
+    a separate periodic job that can be skipped.
+    
+- **Treat locked as spent** for risk purposes: it's backing
+    orders that can fill.
+    
+- **Clean up satellite pools on a schedule,** not when you
+    notice drift.
+  
+
+  
+## Result
+
+  
+
+Once settled funds are swept automatically and orders size against the
+  real free balance, "missing money" bugs disappear entirely — the manager's
+  state machine does exactly what it says, your bot just has to read all three
+  columns.
+
+---
+
+Source: https://suikit.dev/blog/sui-jsonrpc-graphql-migration.html
+
+# Sui deprecated public JSON-RPC — migrating payment verification to GraphQL
+
+  
+
+SuiKit sells access to a DeepBook V3 bot kit. Payment is 100 USDC on Sui mainnet,
+  and a Telegram bot verifies the transaction digest on-chain before inviting the buyer
+  to the private repo. One day the verification started failing on every request with
+  the same message:
+
+  
+```
+{"error":{"code":-32601,"message":"Method not found. JSON-RPC on public fullnodes has been deprecated."}}
+```
+
+  
+
+The transaction was fine — confirmed, successful, USDC delivered. The RPC endpoint
+  was dead. Everything reading the chain had to move to the Sui GraphQL API
+  (`https://graphql.mainnet.sui.io/graphql`). This post is the migration, as we
+  actually did it.
+
+  
+## What broke
+
+  
+
+Three JSON-RPC methods were in use across the checkout page and the bot:
+
+  
+    
+- `sui_getTransactionBlock` — verify a payment digest (status + balance changes)
+    
+- `suix_getCoins` — fetch a wallet's USDC coin objects before building the pay tx
+    
+- `suix_queryTransactionBlocks` — detect whether a connected wallet had already paid
+  
+
+  
+## The replacement queries
+
+  
+
+**1. Verify a payment digest** — this is the critical path. The bot needs
+  the tx status and the list of balance changes to confirm ≥100 USDC landed on the
+  seller address:
+
+  
+```
+query ($digest: String!) {
+  transaction(digest: $digest) {
+    digest
+    effects {
+      status
+      balanceChanges {
+        nodes {
+          owner { ... on AddressOwner { owner { address } } }
+          coinType { repr }
+          amount
+        }
+      }
+    }
+  }
+}
+```
+
+  
+
+Verification logic stays the same: `effects.status == "SUCCESS"`, then sum
+  `balanceChanges` where `coinType.repr` matches the USDC type and the
+  owner address equals the seller's. If the credited amount ≥ price, the digest is good.
+
+  
+
+**2. Fetch USDC coins for the pay tx** — `suix_getCoins` becomes an
+  `objects` query with a type filter:
+
+  
+```
+query ($owner: SuiAddress!, $type: String!) {
+  address(address: $owner) {
+    objects(filter: { type: $type }, first: 50) {
+      nodes { digest objectId version }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+}
+```
+
+  
+
+**3. Detect a prior payment** — replace
+  `suix_queryTransactionBlocks` with the `transactions` connection and
+  two filters:
+
+  
+```
+transactions(filter: { sentAddress: $buyer, affectedAddress: $seller }, first: 50) {
+  nodes { digest effects { status balanceChanges { nodes { ... } } } }
+}
+```
+
+  
+## Gotchas that cost us time
+
+  
+    
+- **The field is `transaction`, not `transactionBlock`.**
+    JSON-RPC naming habits will send you to `transactionBlock`; the schema uses
+    `transaction` and `transactions`.
+    
+- **Coin type reprs are zero-padded.** `coinType.repr` and the
+    `objects(type:)` filter use the canonical padded form —
+    `0x0000000000000000000000000000000000000000000000000000000000000002::coin::Coin<…>`
+    — not the short `0x2::coin::Coin` you write in Move. Match on
+    `::usdc::USDC` suffix or pad the address before comparing.
+    
+- **Pagination is Relay-style.** Everything is
+    `nodes { … } pageInfo { hasNextPage endCursor }`. For a wallet holding many
+    USDC coins, loop on `hasNextPage`.
+    
+- **Indexing lag exists.** A digest may 404 for a few seconds after
+    broadcast — same as JSON-RPC. Poll with backoff, don't fail fast.
+  
+
+  
+## Result
+
+  
+
+Same checks, new transport. The bot verifies a digest → asks for a GitHub username →
+  invites the buyer to the private repo, end to end, on GraphQL only. If you are still
+  calling `fullnode.*.sui.io` JSON-RPC anywhere, it will silently die the same
+  way ours did — grep your codebase for `sui_`/`suix_` method names
+  now.

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>deepbook-inspector — we open-sourced our BalanceManager sanity checker (MIT) | SuiKit Blog</title>
+<meta name="description" content="People kept asking to see real code before paying $100. Fair — here is the free counterpart of our internal check script, rewritten on public SDKs and MIT-licensed: a read-only CLI that dumps a DeepBook V3 BalanceManager's free/locked/settled balances, open orders, and the DEEP fee-health check that predicts MoveAbort code 3.">
+<link rel="canonical" href="https://suikit.dev/blog/deepbook-inspector-oss.html">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-inspector-oss.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-inspector-oss.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-inspector-oss.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-inspector-oss.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/css/style.css?v=20261130">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ko_KR">
+
+<meta property="og:title" content="deepbook-inspector — we open-sourced our BalanceManager sanity checker (MIT)">
+<meta property="og:description" content="People kept asking to see real code before paying $100. Fair — here is the free counterpart of our internal check script, rewritten on public SDKs and MIT-licensed: a read-only CLI that dumps a DeepBook V3 BalanceManager's free/locked/settled balances, open orders, and the DEEP fee-health check that predicts MoveAbort code 3.">
+<meta property="og:url" content="https://suikit.dev/blog/deepbook-inspector-oss.html">
+<meta property="og:image" content="https://suikit.dev/blog/img/og-deepbook-inspector-oss.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "deepbook-inspector — we open-sourced our BalanceManager sanity checker (MIT)",
+  "description": "People kept asking to see real code before paying $100. Fair — here is the free counterpart of our internal check script, rewritten on public SDKs and MIT-licensed: a read-only CLI that dumps a DeepBook V3 BalanceManager's free/locked/settled balances, open orders, and the DEEP fee-health check that predicts MoveAbort code 3.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "inLanguage": "en",
+  "image": "https://suikit.dev/blog/img/og-deepbook-inspector-oss.png",
+  "mainEntityOfPage": "https://suikit.dev/blog/deepbook-inspector-oss.html",
+  "author": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "SuiKit Blog",
+    "url": "https://suikit.dev/blog/"
+  }
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/"}, {"@type": "ListItem", "position": 3, "name": "deepbook-inspector — we open-sourced our BalanceManager sanity checker (MIT)", "item": "https://suikit.dev/blog/deepbook-inspector-oss.html"}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/#what">The Kit</a>
+      <a href="/#inside">Inside</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/blog/">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/blog/deepbook-inspector-oss.html" selected>EN</option><option value="/blog/deepbook-inspector-oss.pt.html">PT</option><option value="/blog/deepbook-inspector-oss.ko.html">KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>Connect Wallet &amp; Pay<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+
+<article class="post container">
+  <p class="post-meta"><time datetime="2026-12-05">Dec 2026</time> · Engineering · 6 min read</p>
+  <h1>deepbook-inspector — we open-sourced our BalanceManager sanity checker (MIT)</h1>
+
+  <p>Selling source code has a trust problem: nobody wants to pay $100 for a
+  repo they can't preview. Fair. So we published the free counterpart of our
+  internal check script — rewritten on public SDKs only — at
+  <a href="https://github.com/suikit/deepbook-inspector" target="_blank"
+  rel="noopener">github.com/suikit/deepbook-inspector</a>, MIT licensed. It is
+  the same commenting style and engineering standard as the private kit, and
+  it actually does something useful.</p>
+
+  <h2>What it does</h2>
+
+  <p>Point it at a DeepBook V3 BalanceManager object id and it answers the
+  three questions every bot asks before trading:</p>
+
+  <ul>
+    <li><strong>Balances</strong> — free / locked / settled per coin across
+    the tracked pools (the three states from the
+    <a href="/blog/deepbook-balancemanager-locked-balances.html">balance-model
+    article</a>).</li>
+    <li><strong>Open orders</strong> — which orders the manager is backing
+    right now and how much is locked behind them.</li>
+    <li><strong>DEEP fee health</strong> — free DEEP vs the estimated fee for
+    a probe order: the check that predicts the
+    <a href="/blog/deepbook-moveabort-paywithdeep.html">MoveAbort code 3</a>
+    trap <em>before</em> the abort.</li>
+  </ul>
+
+  <pre><code>$ node inspect.mjs 0x&lt;your-manager-id&gt;
+
+BalanceManager 0x...
+transport: https://fullnode.mainnet.sui.io:443
+
+FREE BALANCES
+  ...
+POOLS (locked = committed to open orders, settled = fill proceeds)
+  ...
+DEEP FEE CHECK (MoveAbort code=3 risk)
+  free DEEP: 0   ~fee for a 1-SUI taker order: 0.011353 DEEP
+  status: N/A — no DEEP held. Place orders with pay_with_deep=false.
+
+Done. Read-only inspection — nothing was signed or submitted.</code></pre>
+
+  <h2>How to read it</h2>
+
+  <p>The output maps directly onto the model from the previous posts: if
+  <em>free</em> looks smaller than your NAV, the difference is sitting in
+  <em>locked</em> (backing open orders) or <em>settled</em> (fill proceeds
+  waiting to be swept). If the DEEP line says your free DEEP can't cover the
+  probe fee, your next order aborts with code 3 — exactly the failure the
+  <code>pay_with_deep=false</code> default exists to avoid.</p>
+
+  <h2>Read-only by design</h2>
+
+  <p>The tool is built only on public SDKs — <code>@mysten/sui</code>
+  (gRPC transport) and <code>@mysten/deepbook-v3</code>. It signs nothing and
+  submits nothing; the worst it can do is print a balance. Run it against your
+  manager before every deploy — and read the source if you want to see how
+  the kit itself is written.</p>
+
+  <h2>Result</h2>
+
+  <p>This is the same engineering style as the paid kit — MIT on GitHub:
+  inspect the code before you pay.</p>
+  <p class="post-outro">SuiKit is a DeepBook V3 bot source kit — the patterns described here ship in the box. <a href="/">See the kit →</a></p>
+  <p><a href="/blog/">← Back to all posts</a></p>
+  <p class="share">Share: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fdeepbook-inspector-oss.html&text=deepbook-inspector+%E2%80%94+we+open-sourced+our+BalanceManager+sanity+checker+(MIT)" target="_blank" rel="noopener">X</a></p>
+  <div class="related">
+    <h4>More from the blog</h4>
+    <a href="/blog/inside-the-kit-readme.html">Inside the kit — excerpts from the actual README</a>
+    <a href="/blog/deepbook-balancemanager-locked-balances.html">DeepBook V3 BalanceManager — free vs locked vs settled</a>
+    <a href="/blog/deepbook-moveabort-paywithdeep.html">DeepBook V3 MoveAbort code 3 — the silent pay_with_deep failure</a>
+    <a href="/blog/what-is-suikit-how-to-buy.html">What is SuiKit — and how to buy it</a>
+  </div>
+</article>
+</article>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/#what">The Kit</a>
+        <a href="/#inside">What's inside</a>
+        <a href="/#get">Get access</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h4>Protocol</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>Network</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/legal.html">Terms &amp; Privacy</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pay with Sui wallet">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · private repo access</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">Choose a Sui wallet to continue.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">Paying as <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">You'll sign one transaction: <strong>$100 USDC → seller</strong>.
+      Gas is paid in SUI by your wallet as usual.</p>
+      <button class="btn btn-ink" id="pay-btn">Pay $100 USDC</button>
+      <p class="sec-note">🔒 Signature covers this USDC transfer only.<br>Never share your seed phrase — we never ask.</p>
+      <button class="link-btn" id="pay-back">← choose a different wallet</button>
+      <p class="muted small">Already paid from a different wallet? Just send the
+      digest to <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a> — no need to pay again.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>Payment sent.</strong></p>
+      <p class="muted small">Transaction digest:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">copy</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">view on suiscan ↗</a>
+      </div>
+      <div class="done-note">
+        <p>To finish access, open our Telegram bot — your digest is attached
+        automatically. It verifies the payment and asks for your
+        <strong>GitHub username</strong> (optionally your <strong>email</strong>
+        for priority invites). The invite usually arrives within a minute.
+        If anything goes wrong, message the bot — a human reads it.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Open Telegram bot →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>Something went wrong</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">try again</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">Connected: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">disconnect</button>
+    </div>
+    <p class="pay-foot">Payments settle on-chain to the seller's address. No custody, no card data.
+    We only ever request a signature for the USDC transfer — we will never ask
+    for your seed phrase or private key.</p>
+  </div>
+</div>
+
+
+<script type="module" src="/js/main.js?v=20261130"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script>
+</body>
+</html>

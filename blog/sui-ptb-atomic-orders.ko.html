@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atomic cancel+place — 트랜잭션 사이에서 호가가 털리는 이유 | SuiKit Blog</title>
+<meta name="description" content="봇이 한 트랜잭션에서 호가를 취소하고 다음 트랜잭션에서 새 호가를 놓으면, 그 사이엔 옛 호가는 사라지고 새 호가는 아직 없는 빈 구간이 생깁니다. Sui의 PTB는 리밸런스를 하나의 원자 단위로 만듭니다 — 증명 하나, 서명 하나, 전부 아니면 전무.">
+<link rel="canonical" href="https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/sui-ptb-atomic-orders.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/sui-ptb-atomic-orders.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/css/style.css?v=20261130">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+
+<meta property="og:title" content="Atomic cancel+place — 트랜잭션 사이에서 호가가 털리는 이유">
+<meta property="og:description" content="봇이 한 트랜잭션에서 호가를 취소하고 다음 트랜잭션에서 새 호가를 놓으면, 그 사이엔 옛 호가는 사라지고 새 호가는 아직 없는 빈 구간이 생깁니다. Sui의 PTB는 리밸런스를 하나의 원자 단위로 만듭니다 — 증명 하나, 서명 하나, 전부 아니면 전무.">
+<meta property="og:url" content="https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html">
+<meta property="og:image" content="https://suikit.dev/blog/img/og-sui-ptb-atomic-orders.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Atomic cancel+place — 트랜잭션 사이에서 호가가 털리는 이유",
+  "description": "봇이 한 트랜잭션에서 호가를 취소하고 다음 트랜잭션에서 새 호가를 놓으면, 그 사이엔 옛 호가는 사라지고 새 호가는 아직 없는 빈 구간이 생깁니다. Sui의 PTB는 리밸런스를 하나의 원자 단위로 만듭니다 — 증명 하나, 서명 하나, 전부 아니면 전무.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-05",
+  "inLanguage": "ko",
+  "image": "https://suikit.dev/blog/img/og-sui-ptb-atomic-orders.png",
+  "mainEntityOfPage": "https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html",
+  "author": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "SuiKit Blog",
+    "url": "https://suikit.dev/blog/"
+  }
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/index.ko.html"}, {"@type": "ListItem", "position": 3, "name": "Atomic cancel+place — 트랜잭션 사이에서 호가가 털리는 이유", "item": "https://suikit.dev/blog/sui-ptb-atomic-orders.ko.html"}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/index.ko.html">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/index.ko.html#what">키트</a>
+      <a href="/index.ko.html#inside">구성 내용</a>
+      <a href="/index.ko.html#faq">FAQ</a>
+      <a href="/blog/index.ko.html">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/blog/sui-ptb-atomic-orders.html">EN</option><option value="/blog/sui-ptb-atomic-orders.pt.html">PT</option><option value="/blog/sui-ptb-atomic-orders.ko.html" selected>KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>월렛 연결 &amp; 결제<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+
+<article class="post container">
+  <p class="post-meta"><time datetime="2026-12-02">Dec 2026</time> · 엔지니어링 · 6분 분량</p>
+  <h1>Atomic cancel+place — 트랜잭션 사이에서 호가가 털리는 이유</h1>
+
+  <p>순진한 리밸런스 루프는 이렇습니다: tx1이 <code>cancel_all_orders</code>를
+  호출하고, tx2가 새 그리드를 놓습니다. 이 두 체크포인트 사이에 옛 호가는
+  이미 커밋되어 사라졌고 새 호가는 아직 살아있지 않은 창이 생깁니다. 이 창에서
+  두 가지가 잘못됩니다 — 둘 다 아픕니다.</p>
+
+  <p><strong>첫째, 조용한 퇴장.</strong> tx2가 abort되면(MoveAbort code 3,
+  오래된 shared-object 버전, gas) tx1의 취소는 이미 커밋된 상태 — 봇은 라이브
+  주문이 0개인데 몇 분간 눈치채지 못할 수 있습니다. <strong>둘째, 공백은
+  공개됩니다.</strong> 오더북을 폴링하는 누구든 당신의 호가가 사라지는 것을
+  보고, 경쟁자는 그 빈자리 안으로 가격을 재설정합니다.</p>
+
+  <h2>Programmable Transaction Block이 주는 것</h2>
+
+  <p>Sui에서 PTB는 최대 1,024개의 명령을 하나의 체크포인트로 실행합니다:
+  각 <code>moveCall</code>은 앞선 호출의 결과를 보고, 블록 전체가 커밋되거나
+  아무것도 커밋되지 않습니다. 마켓 메이커에게 작업의 단위는 더 이상 "주문"
+  이 아니라 "리밸런스"가 됩니다.</p>
+
+  <pre><code>// 하나의 PTB = 하나의 원자적 리밸런스
+const tx = new Transaction();
+
+// 아래 모든 호출이 소비할 trade proof 하나
+const [managerObj, proof] = managerAndProof(tx, config);
+
+// 위성 정리: 비핵심 풀의 오래된 주문
+for (const pool of stalePools)
+  tx.moveCall({ target: `${PKG}::pool::cancel_all_orders`,
+    arguments: [tx.object(pool.id), managerObj, proof],
+    typeArguments: [pool.baseType, pool.quoteType] });
+
+// 핵심 풀: 전부 취소 후 새 그리드 배치
+tx.moveCall({ target: `${PKG}::pool::cancel_all_orders`,
+  arguments: [tx.object(config.id), managerObj, proof],
+  typeArguments: [config.baseType, config.quoteType] });
+for (const order of allOrders)
+  tx.moveCall({ target: `${PKG}::pool::place_limit_order`,
+    arguments: [tx.object(config.id), managerObj, proof,
+                /* clientOrderId · expType · price · qty · side */],
+    typeArguments: [config.baseType, config.quoteType] });
+
+// 같은 트랜잭션에서 체결 수익 회수
+tx.moveCall({ target: `${PKG}::pool::withdraw_settled_amounts`,
+  arguments: [tx.object(config.id), managerObj, proof],
+  typeArguments: [config.baseType, config.quoteType] });
+
+await client.signAndExecute({ transaction: tx });</code></pre>
+
+  <h2>원자성이 핵심인 이유</h2>
+
+  <ul>
+    <li><strong>빈틈 없음.</strong> 취소와 주문이 같은 체크포인트에서 커밋됩니다
+    — 옛 호가가 죽고 새 호가가 도착하는 사이에 끼어들어 거래할 수 없습니다.</li>
+    <li><strong>전부 아니면 전무 롤백.</strong> place 호출이 abort되면 —
+    <a href="/blog/deepbook-moveabort-paywithdeep.ko.html">MoveAbort code 3</a>,
+    오래된 가격, 잠긴 DEEP — 취소도 함께 롤백됩니다. 아무것도 남지 않는 대신
+    옛 호가를 유지합니다.</li>
+    <li><strong>증명 하나, 서명 하나.</strong> trade proof는 블록 상단에서 한
+    번 생성되어 모든 호출이 소비합니다 — 지갑 서명과 gas 체크포인트도
+    마찬가지입니다.</li>
+    <li><strong>gas 분할 상각.</strong> 40개 주문 그리드가 체크포인트 1개
+    비용입니다, 40개가 아닙니다.</li>
+  </ul>
+
+  <h2>여전히 적용되는 한계</h2>
+
+  <p>원자성은 빈틈을 고칠 뿐, 입력값을 고치지는 않습니다:</p>
+
+  <ul>
+    <li><strong>PTB당 1,024개 명령.</strong> 매우 큰 그리드는 트랜잭션을 나눕니다
+    — 풀 단위로 나누고, 절대 오더북 중간에서 나누지 마세요.</li>
+    <li><strong>공유 객체는 여전히 경합합니다.</strong> 풀과 매니저는 공유
+    객체입니다 — 경합 시 트랜잭션이 재시도하지만, 절대 절반만 적용되지
+    않습니다.</li>
+    <li><strong>revert에도 gas가 듭니다.</strong> 블록을 만들기 <em>전에</em>
+    가격 신선도를 확인하세요. 원자적 revert는 단계적 실패보다 싸지만 공짜는
+    아닙니다.</li>
+  </ul>
+
+  <h2>우리가 정착한 운용 규칙</h2>
+
+  <ul>
+    <li><strong>라운드당 풀별 PTB 하나.</strong> 풀이 자연스러운 분할 단위입니다
+    — 오더북 내부가 아니라 풀에서 나누세요.</li>
+    <li><strong>같은 PTB에서 settled 회수.</strong> 리밸런스하면서 체결 수익이
+    재활용됩니다(<a href="/blog/deepbook-balancemanager-locked-balances.ko.html">3상태
+    잔액 모델</a> 참조).</li>
+    <li><strong>그리드가 회전할 때 위성 정리를 블록에 포함</strong> — 비핵심
+    풀의 오래된 주문이 같은 체크포인트에서 죽습니다.</li>
+    <li><strong>명령 수 상한.</strong> 1,024 상한 전 ~200개에서 분할 — 작은
+    블록은 revert도 쌉니다.</li>
+  </ul>
+
+  <h2>결과</h2>
+
+  <p>리밸런스를 단일 PTB로 옮긴 후 "봇에 주문이 없다"는 장애는 실패 모드
+  자체가 사라졌습니다: 모든 abort가 이제 포지션 손실이 아닌 no-op이 되었고,
+  옛 호가와 새 호가 사이의 빈틈은 온체인에 더 이상 존재하지 않습니다.</p>
+  <p class="post-outro">SuiKit은 DeepBook V3 봇 소스 키트입니다 — 여기서 설명한 패턴이 그대로 포함되어 있습니다. <a href="/">키트 보기 →</a></p>
+  <p><a href="/blog/index.ko.html">← 모든 글로</a></p>
+  <p class="share">공유: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fsui-ptb-atomic-orders.ko.html&text=Atomic+cancel+place+%E2%80%94+트랜잭션+사이에서+호가가+털리는+이유" target="_blank" rel="noopener">X</a></p>
+  <div class="related">
+    <h4>블로그의 다른 글</h4>
+    <a href="/blog/inside-the-kit-readme.ko.html">킷 내부 — 실제 README 발췌</a>
+    <a href="/blog/deepbook-balancemanager-locked-balances.ko.html">BalanceManager — free·locked·settled, 잔액의 실체</a>
+    <a href="/blog/deepbook-moveabort-paywithdeep.ko.html">MoveAbort code 3 — 조용한 pay_with_deep 실패</a>
+    <a href="/blog/what-is-suikit-how-to-buy.ko.html">SuiKit이란 — 그리고 구매 방법</a>
+  </div>
+</article>
+</article>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/index.ko.html#what">키트</a>
+        <a href="/index.ko.html#inside">구성 내용</a>
+        <a href="/index.ko.html#get">액세스 받기</a>
+        <a href="/blog/index.ko.html">Blog</a>
+      </div>
+      <div>
+        <h4>프로토콜</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>네트워크</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.ko.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>법적 고지</h4>
+        <a href="/legal.ko.html">약관 &amp; 개인정보</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pay with Sui wallet">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · 비공개 repo 액세스</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">계속하려면 Sui 월렛을 선택하세요.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">결제 계정 <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">한 건의 트랜잭션에 서명합니다: <strong>$100 USDC → 판매자</strong>. gas는 평소처럼 월렛의 SUI로 지불됩니다.</p>
+      <button class="btn btn-ink" id="pay-btn">$100 USDC 결제</button>
+      <p class="sec-note">🔒 서명은 이 USDC 전송에만 적용됩니다.<br>시드 문구는 절대 공유하지 마세요 — 저희는 요구하지 않습니다.</p>
+      <button class="link-btn" id="pay-back">← 다른 월렛 선택</button>
+      <p class="muted small">다른 월렛에서 이미 결제했다면 digest를
+      <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a>에 보내주세요 — 다시 결제할 필요 없습니다.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>결제가 전송되었습니다.</strong></p>
+      <p class="muted small">트랜잭션 digest:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">복사</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">suiscan에서 보기 ↗</a>
+      </div>
+      <div class="done-note">
+        <p>액세스를 완료하려면 Telegram 봇을 여세요 — digest가 자동으로 첨부됩니다. 결제를 검증한 뒤
+        <strong>GitHub 사용자명</strong> (선택적으로 <strong>이메일</strong>
+        도 함께 — 우선 초대용)을 물어봅니다. 초대는 보통 1분 이내에 도착합니다. 문제가 생기면 봇에 메시지를 보내세요 — 사람이 확인합니다.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram 봇 열기 →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>문제가 발생했습니다</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">다시 시도</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">연결됨: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">연결 해제</button>
+    </div>
+    <p class="pay-foot">결제는 판매자 주소로 온체인 정산됩니다. 커스터디도, 카드 데이터도 없습니다. 서명을 요청하는 것은 USDC 전송뿐 — 시드 문구나 개인키는 절대 요구하지 않습니다.</p>
+  </div>
+</div>
+
+
+<script type="module" src="/js/main.js?v=20261130"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

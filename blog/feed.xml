@@ -6,7 +6,28 @@
   <atom:link href="https://suikit.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>DeepBook V3 on Sui — implementation notes from a bot that actually trades.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>deepbook-inspector — our open-sourced BalanceManager sanity checker</title>
+    <link>https://suikit.dev/blog/deepbook-inspector-oss.html</link>
+    <guid>https://suikit.dev/blog/deepbook-inspector-oss.html</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Read-only MIT CLI: free/locked/settled balances, open orders, DEEP fee health check that predicts MoveAbort code 3.</description>
+  </item>
+  <item>
+    <title>DeepBook V3 BalanceManager — the lifecycle every bot needs</title>
+    <link>https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html</link>
+    <guid>https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <description>create_bm → deposit → generate_trade_proof → orders → withdraw: five stages plus the proof-per-transaction rule.</description>
+  </item>
+  <item>
+    <title>Atomic cancel+place — the PTB pattern that kills the gap</title>
+    <link>https://suikit.dev/blog/sui-ptb-atomic-orders.html</link>
+    <guid>https://suikit.dev/blog/sui-ptb-atomic-orders.html</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Sui Programmable Transaction Blocks make a rebalance atomic: one proof, one signature, all-or-nothing.</description>
+  </item>
   <item>
     <title>Inside the kit — excerpts from the actual README</title>
     <link>https://suikit.dev/blog/inside-the-kit-readme.html</link>

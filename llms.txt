@@ -22,6 +22,10 @@ draft into something that survives live markets. This kit is that time already
 spent: feed the repo to an AI agent and it builds on working, commented
 reference code instead of guesses.
 
+## Full text
+
+- [llms-full.txt](https://suikit.dev/llms-full.txt) — all articles concatenated (EN)
+
 ## Pages
 
 - [Home (EN)](https://suikit.dev/) — overview, pricing, FAQ
@@ -57,3 +61,12 @@ reference code instead of guesses.
 - https://suikit.dev/blog/deepbook-moveabort-paywithdeep.html — MoveAbort code 3 / pay_with_deep silent order failure fix
 - https://suikit.dev/blog/deepbook-balancemanager-locked-balances.html — BalanceManager free/locked/settled states & settled-sweep pattern
 - https://suikit.dev/blog/inside-the-kit-readme.html — verbatim excerpts from the README that ships in the private repo
+
+## Open source
+
+- https://github.com/suikit/deepbook-inspector — free MIT-licensed DeepBook V3
+  BalanceManager inspector (free/locked/settled balances, open orders, DEEP fee
+  health check). Public sample of the kit's code quality and commenting style.
+- https://suikit.dev/blog/sui-ptb-atomic-orders.html — atomic cancel+place via Programmable Transaction Blocks
+- https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html — BalanceManager lifecycle: create/deposit/proof/withdraw
+- https://suikit.dev/blog/deepbook-inspector-oss.html — open-sourced BalanceManager inspector announcement (MIT)

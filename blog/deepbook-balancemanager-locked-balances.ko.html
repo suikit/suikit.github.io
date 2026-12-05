@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="author" content="SuiKit">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DeepBook V3 BalanceManager — free·locked·settled, 잔액의 실체 | SuiKit Blog</title>
 <meta name="description" content="지갑에는 자산이 있는데 봇은 잔액 부족으로 실패하고, 체결 금액은 돌아오지 않습니다. DeepBook V3에서 잔액은 BalanceManager 안의 세 가지 상태로 존재합니다. free·locked·settled의 실제 동작과, 자금을 계속 흐르게 하는 settled sweep 패턴을 정리했습니다.">
@@ -15,6 +17,10 @@
 <link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
 <link rel="stylesheet" href="/css/style.css?v=20261130">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+
 <meta property="og:title" content="DeepBook V3 BalanceManager — free·locked·settled, 잔액의 실체">
 <meta property="og:description" content="지갑에는 자산이 있는데 봇은 잔액 부족으로 실패하고, 체결 금액은 돌아오지 않습니다. DeepBook V3에서 잔액은 BalanceManager 안의 세 가지 상태로 존재합니다. free·locked·settled의 실제 동작과, 자금을 계속 흐르게 하는 settled sweep 패턴을 정리했습니다.">
 <meta property="og:url" content="https://suikit.dev/blog/deepbook-balancemanager-locked-balances.ko.html">
@@ -27,18 +33,21 @@
   "headline": "DeepBook V3 BalanceManager — free·locked·settled, 잔액의 실체",
   "description": "지갑에는 자산이 있는데 봇은 잔액 부족으로 실패하고, 체결 금액은 돌아오지 않습니다. DeepBook V3에서 잔액은 BalanceManager 안의 세 가지 상태로 존재합니다. free·locked·settled의 실제 동작과, 자금을 계속 흐르게 하는 settled sweep 패턴을 정리했습니다.",
   "datePublished": "2026-11-23",
+  "dateModified": "2026-12-05",
   "inLanguage": "ko",
   "image": "https://suikit.dev/og.png",
   "mainEntityOfPage": "https://suikit.dev/blog/deepbook-balancemanager-locked-balances.ko.html",
   "author": {
     "@type": "Organization",
     "name": "SuiKit",
-    "url": "https://suikit.dev/"
+    "url": "https://suikit.dev/",
+    "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
   },
   "publisher": {
     "@type": "Organization",
     "name": "SuiKit",
-    "url": "https://suikit.dev/"
+    "url": "https://suikit.dev/",
+    "sameAs": ["https://github.com/suikit", "https://github.com/suikit/deepbook-inspector"]
   },
   "isPartOf": {
     "@type": "Blog",
@@ -47,6 +56,7 @@
   }
 }
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://suikit.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suikit.dev/blog/index.ko.html"}, {"@type": "ListItem", "position": 3, "name": "DeepBook V3 BalanceManager — free·locked·settled, 잔액의 실체", "item": "https://suikit.dev/blog/deepbook-balancemanager-locked-balances.ko.html"}]}</script>
 </head>
 <body>
 
@@ -144,6 +154,8 @@ tx.moveCall({
   <p class="share">공유: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fdeepbook-balancemanager-locked-balances.ko.html&text=DeepBook+V3+BalanceManager+%E2%80%94+free%C2%B7locked%C2%B7settled%2C+%EC%9E%94%EC%95%A1%EC%9D%98+%EC%8B%A4%EC%B2%B4" target="_blank" rel="noopener">X</a></p>
   <div class="related">
     <h4>블로그의 다른 글</h4>
+    <a href="/blog/deepbook-inspector-oss.ko.html">deepbook-inspector — 오픈소스 BalanceManager 점검기</a>
+    <a href="/blog/sui-ptb-atomic-orders.ko.html">Atomic cancel+place — 빈틈을 없애는 PTB 패턴</a>
     <a href="/blog/inside-the-kit-readme.ko.html">키트 내부 — 실제 README 발췌</a>
     <a href="/blog/deepbook-moveabort-paywithdeep.ko.html">DeepBook V3 MoveAbort code 3 — pay_with_deep의 조용한 실패</a>
     <a href="/blog/sui-jsonrpc-graphql-migration.ko.html">Sui 공개 JSON-RPC 폐지 — GraphQL 마이그레이션</a>
