@@ -1,0 +1,31 @@
+name: Weekly DeepBook stats refresh
+
+# Regenerates blog/deepbook-v3-stats.{html,pt.html,ko.html} every Monday
+# with fresh data from the public DeepBook indexer, then commits + pushes
+# (GitHub Pages deploys automatically).
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'   # Mondays 09:00 UTC
+  workflow_dispatch: {}    # manual trigger from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Regenerate stats pages
+        run: node tools/gen-stats-page.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "suikit-bot[bot]"
+          git config user.email "suikit-bot[bot]@users.noreply.github.com"
+          git add blog/deepbook-v3-stats.html blog/deepbook-v3-stats.pt.html blog/deepbook-v3-stats.ko.html
+          git diff --cached --quiet || git commit -m "Weekly DeepBook pool stats refresh ($(date +%F))"
+          git push

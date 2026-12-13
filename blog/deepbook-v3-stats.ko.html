@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="SuiKit">
+<title>DeepBook V3 풀 통계 — 가장 활발한 마켓 실시간 랭킹 | SuiKit Blog</title>
+<meta name="description" content="DeepBook V3 풀 실시간 랭킹 — 24시간 quote 거래량 기준 상위 12개 마켓의 최종가와 base 거래량. 공개 인덱서에서 매주 자동 갱신됩니다.">
+<link rel="canonical" href="https://suikit.dev/blog/deepbook-v3-stats.ko.html">
+<link rel="alternate" hreflang="en" href="https://suikit.dev/blog/deepbook-v3-stats.html">
+<link rel="alternate" hreflang="pt" href="https://suikit.dev/blog/deepbook-v3-stats.pt.html">
+<link rel="alternate" hreflang="ko" href="https://suikit.dev/blog/deepbook-v3-stats.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://suikit.dev/blog/deepbook-v3-stats.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="alternate" type="application/rss+xml" title="SuiKit Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/css/style.css?v=20261130">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="DeepBook V3 풀 통계 — 가장 활발한 마켓 실시간 랭킹">
+<meta property="og:description" content="DeepBook V3 풀 실시간 랭킹 — 24시간 quote 거래량 기준 상위 12개 마켓의 최종가와 base 거래량. 공개 인덱서에서 매주 자동 갱신됩니다.">
+<meta property="og:url" content="https://suikit.dev/blog/deepbook-v3-stats.ko.html">
+<meta property="og:image" content="https://suikit.dev/blog/img/og-deepbook-v3-stats.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DeepBook V3 풀 통계 — 가장 활발한 마켓 실시간 랭킹",
+  "description": "DeepBook V3 풀 실시간 랭킹 — 24시간 quote 거래량 기준 상위 12개 마켓의 최종가와 base 거래량. 공개 인덱서에서 매주 자동 갱신됩니다.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "inLanguage": "ko",
+  "image": "https://suikit.dev/blog/img/og-deepbook-v3-stats.png",
+  "mainEntityOfPage": "https://suikit.dev/blog/deepbook-v3-stats.ko.html",
+  "author": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SuiKit",
+    "url": "https://suikit.dev/",
+    "sameAs": [
+      "https://github.com/suikit",
+      "https://github.com/suikit/deepbook-inspector"
+    ]
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "SuiKit Blog",
+    "url": "https://suikit.dev/blog/"
+  }
+}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://suikit.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://suikit.dev/blog/"},{"@type":"ListItem","position":3,"name":"DeepBook V3 풀 통계 — 가장 활발한 마켓 실시간 랭킹","item":"https://suikit.dev/blog/deepbook-v3-stats.ko.html"}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/index.ko.html">Sui<span>Kit</span></a>
+    <div class="nav-links">
+      <a href="/index.ko.html#what">키트</a>
+      <a href="/index.ko.html#inside">구성 내용</a>
+      <a href="/index.ko.html#faq">FAQ</a>
+      <a href="/blog/index.ko.html">Blog</a>
+      <select class="lang-dd" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/blog/deepbook-v3-stats.html">EN</option><option value="/blog/deepbook-v3-stats.pt.html">PT</option><option value="/blog/deepbook-v3-stats.ko.html" selected>KO</option></select>
+      <a href="#" class="btn btn-white btn-nav" data-open-pay>월렛 연결 &amp; 결제<span class="cta-price"> — $100</span></a>
+    </div>
+  </div>
+</nav>
+
+<article class="post container">
+  <p class="post-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 실시간 데이터 · 매주 자동 갱신</p>
+  <h1>DeepBook V3 풀 통계 — 가장 활발한 마켓 실시간 랭킹</h1>
+
+  <h2>이번 주 오더북</h2>
+
+  <p>아래 표는 DeepBook V3 풀을 24시간 <strong>quote 거래량</strong> 순으로 정렬합니다 — 실제로 손을 바꾼 quote asset(USDC 또는 SUI)의 양입니다. 데이터는 공개 인덱서 엔드포인트에서 가져오며 매주 갱신됩니다.</p>
+
+  <div class="post-table-wrap"><table class="post-table">
+    <thead><tr><th>풀</th><th>최종가</th><th>24h base 거래량</th><th>24h quote 거래량</th></tr></thead>
+    <tbody>
+    <tr><td><code>XBTC_USDC</code></td><td>47,704</td><td>31.2827</td><td>1,499,783</td></tr>
+    <tr><td><code>SUI_USDC</code></td><td>0.5838</td><td>820,668</td><td>479,324</td></tr>
+    <tr><td><code>USDSUI_USDC</code></td><td>1.0001</td><td>338,215</td><td>338,236</td></tr>
+    <tr><td><code>DEEP_USDC</code></td><td>0.00931</td><td>11,833,192</td><td>112,334</td></tr>
+    <tr><td><code>WAL_USDC</code></td><td>0.019394</td><td>4,267,523</td><td>81,917</td></tr>
+    <tr><td><code>LZWBTC_USDC</code></td><td>47,743</td><td>1.4201</td><td>68,179</td></tr>
+    <tr><td><code>DEEP_SUI</code></td><td>0.01596</td><td>4,166,579</td><td>67,363</td></tr>
+    <tr><td><code>HBTC_USDC</code></td><td>47,584</td><td>0</td><td>18,875</td></tr>
+    <tr><td><code>SUI_USDSUI</code></td><td>0.5896</td><td>8,119</td><td>4,759</td></tr>
+    <tr><td><code>NS_SUI</code></td><td>0.00665</td><td>75,981</td><td>507.0774</td></tr>
+    <tr><td><code>IKA_USDC</code></td><td>0.000419</td><td>550,300</td><td>226.8525</td></tr>
+    <tr><td><code>NS_USDC</code></td><td>0.00391</td><td>36,004</td><td>139.8779</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>이 데이터를 가져오는 방법</h2>
+
+  <p>GET 요청 하나 — 인증도 키도 없습니다:</p>
+
+  <pre><code>GET https://deepbook-indexer.mainnet.mystenlabs.com/ticker</code></pre>
+
+  <p>각 항목은 <code>last_price</code>, <code>base_volume</code>, <code>quote_volume</code>, <code>isFrozen</code>을 담고 있습니다. 동결된 풀과 거래량 0인 행은 랭킹 전에 제외됩니다.</p>
+
+  <h2>거래량이 아니라 잔액이 필요하다면?</h2>
+
+  <p>풀 거래량은 흐름을 보여주고, BalanceManager는 당신이 실제로 통제하는 것을 보여줍니다. 오픈소스 <a href="/blog/deepbook-inspector-oss.ko.html">deepbook-inspector</a>가 매니저의 free/locked/settled 잔액과 DEEP 수수료 상태를 덤프합니다 — 읽기 전용, MIT 라이선스.</p>
+
+  <p class="post-outro">SuiKit은 DeepBook V3 봇 소스 키트입니다 — 여기서 설명한 실행과 검사 도구가 그대로 포함되어 있습니다. <a href="/">키트 보기 →</a></p>
+  <p><a href="/blog/index.ko.html">← 모든 글로</a></p>
+  <p class="share">공유: <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsuikit.dev%2Fblog%2Fdeepbook-v3-stats.ko.html&text=DeepBook%20V3%20%ED%92%80%20%ED%86%B5%EA%B3%84%20%E2%80%94%20%EA%B0%80%EC%9E%A5%20%ED%99%9C%EB%B0%9C%ED%95%9C%20%EB%A7%88%EC%BC%93%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EB%9E%AD%ED%82%B9" target="_blank" rel="noopener">X</a></p>
+</article>
+</article>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Sui Kit / DeepBook V3</h4>
+        <a href="/index.ko.html#what">키트</a>
+        <a href="/index.ko.html#inside">구성 내용</a>
+        <a href="/index.ko.html#get">액세스 받기</a>
+        <a href="/blog/index.ko.html">Blog</a>
+      </div>
+      <div>
+        <h4>프로토콜</h4>
+        <a href="https://docs.sui.io/onchain-finance/deepbook/" target="_blank" rel="noopener">DeepBook Docs</a>
+        <a href="https://github.com/MystenLabs/deepbookv3" target="_blank" rel="noopener">DeepBook GitHub</a>
+      </div>
+      <div>
+        <h4>네트워크</h4>
+        <a href="https://sui.io" target="_blank" rel="noopener">Sui</a>
+        <a href="https://deepbook.xyz" target="_blank" rel="noopener">DeepBook</a>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram</a>
+        <a href="/contact.ko.html">Contact form</a>
+        <a href="https://x.com/suikit_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/suikit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>
+        <h4>법적 고지</h4>
+        <a href="/legal.ko.html">약관 &amp; 개인정보</a>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">SuiKit</div>
+  </div>
+</footer>
+
+<!-- ============ checkout modal ============ -->
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pay with Sui wallet">
+  <div class="pay-box">
+    <button class="pay-x" id="pay-close" aria-label="Close">✕</button>
+    <div class="pay-head">
+      <span class="pay-badge">SUIKIT · CHECKOUT</span>
+      <h3>$100 USDC · 비공개 repo 액세스</h3>
+    </div>
+
+    <div id="pay-step-wallets" class="pay-step">
+      <p class="muted">계속하려면 Sui 월렛을 선택하세요.</p>
+      <div id="wallet-list"></div>
+    </div>
+
+    <div id="pay-step-pay" class="pay-step hidden">
+      <p class="muted">결제 계정 <strong class="mono" id="pay-account"></strong></p>
+      <p class="muted small">한 건의 트랜잭션에 서명합니다: <strong>$100 USDC → 판매자</strong>. gas는 평소처럼 월렛의 SUI로 지불됩니다.</p>
+      <button class="btn btn-ink" id="pay-btn">$100 USDC 결제</button>
+      <p class="sec-note">🔒 서명은 이 USDC 전송에만 적용됩니다.<br>시드 문구는 절대 공유하지 마세요 — 저희는 요구하지 않습니다.</p>
+      <button class="link-btn" id="pay-back">← 다른 월렛 선택</button>
+      <p class="muted small">다른 월렛에서 이미 결제했다면 digest를
+      <a href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">@sui_kit_bot</a>에 보내주세요 — 다시 결제할 필요 없습니다.</p>
+    </div>
+
+    <div id="pay-step-done" class="pay-step hidden">
+      <div class="done-mark">✓</div>
+      <p><strong>결제가 전송되었습니다.</strong></p>
+      <p class="muted small">트랜잭션 digest:</p>
+      <p class="digest mono" id="pay-digest"></p>
+      <div class="digest-actions">
+        <button class="link-btn" id="copy-digest">복사</button>
+        <a class="link-btn" id="suiscan-link" href="#" target="_blank" rel="noopener">suiscan에서 보기 ↗</a>
+      </div>
+      <div class="done-note">
+        <p>액세스를 완료하려면 Telegram 봇을 여세요 — digest가 자동으로 첨부됩니다. 결제를 검증한 뒤
+        <strong>GitHub 사용자명</strong> (선택적으로 <strong>이메일</strong>
+        도 함께 — 우선 초대용)을 물어봅니다. 초대는 보통 1분 이내에 도착합니다. 문제가 생기면 봇에 메시지를 보내세요 — 사람이 확인합니다.</p>
+        <a class="btn btn-ink" id="tg-final-link" href="https://t.me/sui_kit_bot" target="_blank" rel="noopener">Telegram 봇 열기 →</a>
+      </div>
+    </div>
+
+    <div id="pay-step-error" class="pay-step hidden">
+      <div class="err-mark">!</div>
+      <p><strong>문제가 발생했습니다</strong></p>
+      <p class="muted small" id="pay-error-msg"></p>
+      <button class="link-btn" id="pay-retry">다시 시도</button>
+    </div>
+
+        <div class="pay-acct" id="pay-acct" hidden>
+      <span class="muted small">연결됨: <strong class="mono" id="pay-acct-addr"></strong></span>
+      <button class="link-btn" id="pay-disconnect">연결 해제</button>
+    </div>
+    <p class="pay-foot">결제는 판매자 주소로 온체인 정산됩니다. 커스터디도, 카드 데이터도 없습니다. 서명을 요청하는 것은 USDC 전송뿐 — 시드 문구나 개인키는 절대 요구하지 않습니다.</p>
+  </div>
+</div>
+
+
+<script type="module" src="/js/main.js?v=20261130"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c93b42e289a540febf7f213a082083ba"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,45 @@
+name: Tweet new blog posts
+
+# Fires on pushes that add blog/*.html files; posts each new article to X.
+# Requires repo secrets (X API free tier — write-only is enough):
+#   TWITTER_API_KEY, TWITTER_API_SECRET, TWITTER_ACCESS_TOKEN,
+#   TWITTER_ACCESS_SECRET
+# If secrets are missing the job exits quietly.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'blog/*.html'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  TWITTER_API_KEY: ${{ secrets.TWITTER_API_KEY }}
+  TWITTER_API_SECRET: ${{ secrets.TWITTER_API_SECRET }}
+  TWITTER_ACCESS_TOKEN: ${{ secrets.TWITTER_ACCESS_TOKEN }}
+  TWITTER_ACCESS_SECRET: ${{ secrets.TWITTER_ACCESS_SECRET }}
+
+jobs:
+  tweet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Detect new articles
+        id: new
+        run: |
+          files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'blog/*.html' | grep -v 'index\|\.pt\.html\|\.ko\.html' || true)
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$files" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+      - name: Post to X
+        if: env.TWITTER_API_KEY != ''
+        run: |
+          for f in ${{ steps.new.outputs.files }}; do
+            [ -f "$f" ] || continue
+            title=$(grep -o '<h1>[^<]*' "$f" | head -1 | sed 's/<h1>//')
+            node tools/tweet.mjs "$title — engineering notes: https://suikit.dev/$f"
+          done

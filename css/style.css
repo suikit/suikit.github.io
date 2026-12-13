@@ -607,3 +607,9 @@ a.news-item:hover .news-body strong{color:var(--blue)}
 .post blockquote{margin:20px 0;padding:16px 20px;border-left:3px solid var(--blue);background:#f6f7fb;border-radius:0 10px 10px 0;color:#333a47;font-size:16px;line-height:1.8}
 .post blockquote p{margin:6px 0}
 .post .post-cta{margin:44px 0 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.post-table-wrap{overflow-x:auto;margin:24px 0}
+.post-table{width:100%;border-collapse:collapse;font-size:14px}
+.post-table th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line)}
+.post-table td{padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.post-table td:first-child{font-weight:600}
+.post-table tbody tr:hover{background:rgba(43,75,255,.04)}

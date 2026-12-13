@@ -6,7 +6,14 @@
   <atom:link href="https://suikit.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>DeepBook V3 on Sui — implementation notes from a bot that actually trades.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>DeepBook V3 pool stats — live leaderboard of the busiest markets</title>
+    <link>https://suikit.dev/blog/deepbook-v3-stats.html</link>
+    <guid>https://suikit.dev/blog/deepbook-v3-stats.html</guid>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Top DeepBook V3 pools by 24h quote volume with last price and base volume — auto-refreshed weekly from the public indexer.</description>
+  </item>
   <item>
     <title>deepbook-inspector — our open-sourced BalanceManager sanity checker</title>
     <link>https://suikit.dev/blog/deepbook-inspector-oss.html</link>

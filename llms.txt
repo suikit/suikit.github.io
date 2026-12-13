@@ -70,3 +70,4 @@ reference code instead of guesses.
 - https://suikit.dev/blog/sui-ptb-atomic-orders.html — atomic cancel+place via Programmable Transaction Blocks
 - https://suikit.dev/blog/deepbook-balancemanager-lifecycle.html — BalanceManager lifecycle: create/deposit/proof/withdraw
 - https://suikit.dev/blog/deepbook-inspector-oss.html — open-sourced BalanceManager inspector announcement (MIT)
+- https://suikit.dev/blog/deepbook-v3-stats.html — live pool leaderboard, auto-refreshed weekly
