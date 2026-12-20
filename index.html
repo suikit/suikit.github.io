@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sui DeepBook V3 Bot Kit — Automated trading on Sui, minus the tuning</title>
-<meta name="description" content="A production-shaped DeepBook V3 trading bot development kit for Sui. gRPC execution engine, quant decision layer, ops tooling — sold as source, not signals.">
+<title>SuiKit — Learn DeepBook V3 by building a bot that works</title>
+<meta name="description" content="Learn DeepBook V3 on Sui from a working, production-shaped trading bot. Full source documented like a course — execution engine, quant decision layer, ops tooling. $100 USDC, repo access.">
 <!-- OGP / social preview -->
-<meta property="og:title" content="Sui DeepBook V3 Bot Kit — Automated trading on Sui, minus the tuning">
-<meta property="og:description" content="Production-shaped DeepBook V3 bot development kit. Execution infrastructure, quant decision layer, ops tooling. $100 USDC · source access.">
+<meta property="og:title" content="SuiKit — Learn DeepBook V3 by building a bot that works">
+<meta property="og:description" content="Full source of a real DeepBook V3 bot, documented like a course. Study it, adapt it, ship your own. $100 USDC · repo access.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
@@ -21,8 +21,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sui DeepBook V3 Bot Kit">
-<meta name="twitter:description" content="DeepBook V3 execution infrastructure + quant decision layer + ops tooling. $100 USDC, sold as source.">
+<meta name="twitter:title" content="SuiKit — Learn DeepBook V3">
+<meta name="twitter:description" content="Full source of a real DeepBook V3 bot, documented like a course. $100 USDC · repo access.">
 <meta name="twitter:image" content="https://suikit.dev/og.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
@@ -57,7 +57,7 @@
     {
       "@type": "Product",
       "name": "Sui DeepBook V3 Bot Kit",
-      "description": "Development kit for building trading bots on DeepBook V3 (Sui): execution engine, deterministic quant decision layer, and ops tooling — sold as source code.",
+      "description": "Learn-by-source kit for building trading bots on DeepBook V3 (Sui): execution engine, deterministic quant decision layer, and ops tooling — sold as source code documented like a course.",
       "url": "https://suikit.dev/",
       "image": "https://suikit.dev/og.png",
       "brand": {
@@ -177,11 +177,11 @@
   <svg class="wm db" data-plx="-0.42" viewBox="0 0 30 22" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="15" height="3.2" rx="1.6"/><rect x="0" y="6.3" width="11" height="3.2" rx="1.6"/><rect x="0" y="12.6" width="7" height="3.2" rx="1.6"/><rect x="0" y="18.9" width="3" height="3.1" rx="1.55"/><rect x="27" y="0" width="3" height="3.2" rx="1.6"/><rect x="23" y="6.3" width="7" height="3.2" rx="1.6"/><rect x="19" y="12.6" width="11" height="3.2" rx="1.6"/><rect x="15" y="18.9" width="15" height="3.1" rx="1.55"/></svg>
   <div class="container">
     <div>
-      <div class="kicker">Sui · DeepBook V3 · Source-available kit</div>
-      <h1>Automated trading on Sui<br><span>without months of tuning.</span></h1>
-      <p>A production-shaped development kit for DeepBook V3 — real BalanceManager
-      execution, a deterministic quant layer, and the ops tooling to run it.
-      You get the source. You build the edge.</p>
+      <div class="kicker">Sui · DeepBook V3 · Learn-from-source kit</div>
+      <h1>Learn DeepBook V3<br><span>by building a bot that works.</span></h1>
+      <p>The fastest way to learn DeepBook is to read and run a bot that already
+      trades on it. You get the full source — execution engine, decision layer,
+      ops tooling — documented like a course. Study it, adapt it, ship your own.</p>
       <div class="cta-row">
         <a href="#" class="btn btn-white" data-open-pay>Connect Wallet &amp; Pay</a>
         <span class="price-tag">$100 until Dec 31 · reg. $199 · repo invite</span>
@@ -260,10 +260,11 @@
 <section class="section" id="what">
   <div class="container">
     <div class="kicker">What it is</div>
-    <h2>One kit, three layers that took months to get right.</h2>
+    <h2>A working codebase is the curriculum.</h2>
     <p class="lead">DeepBook V3 looks simple until you ship against it. This kit is
-    the hardened skeleton of a bot that has actually traded on mainnet — sold as
-    source code and documentation, not as a service or a signal.</p>
+    a bot that has actually traded on mainnet — study the three layers that took
+    months to get right, sold as source code and documentation, not as a service
+    or a signal.</p>
 
     <div class="grid3">
       <div class="card">
@@ -434,6 +435,35 @@
         <div>}</div>
       </div>
     </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="path">
+  <div class="container">
+    <div class="kicker">Learning path</div>
+    <h2>The repo is the course.<br>Here's the syllabus.</h2>
+    <p class="lead">Every document inside the kit is ordered like a curriculum.
+    Work through it in three passes — read, run, adapt.</p>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-label">PASS 1<span>read</span></div>
+        <div class="tl-bar">
+          <div class="tl-seg gen" style="flex:1"><b>Read the execution layer</b><i>BalanceManager lifecycle · atomic PTB orders · MoveAbort code 3 · fee buffer logic</i></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">PASS 2<span>run</span></div>
+        <div class="tl-bar">
+          <div class="tl-seg adapt" style="flex:1"><b>Run it yourself</b><i>ops tooling · live dashboard · Telegram alerts · fill detection on testnet &amp; mainnet</i></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">PASS 3<span>adapt</span></div>
+        <div class="tl-bar">
+          <div class="tl-seg live" style="flex:1"><b>Adapt the decision layer</b><i>5-phase judgement skeleton — swap the strategy, keep the plumbing</i></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
